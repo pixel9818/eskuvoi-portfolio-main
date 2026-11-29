@@ -1,0 +1,291 @@
+---
+const { images = [] } = Astro.props as {
+  images: string[];
+};
+---
+<section class="project-slider-arch">
+  <div class="slider-grid-bg"></div>
+
+  <div class="slider-track" id="sliderTrack">
+    {images.map((src, i) => (
+      <figure class="slide" data-index={i}>
+        <div class="slide-container">
+          <div class="slide-meta-top">
+            <span class="frame-id">SEQ // {String(i + 1).padStart(3, "0")}</span>
+          </div>
+          
+          <div class="img-reveal-wrapper">
+            <div class="architect-frame"></div>
+            <img src={src} alt="" loading="lazy" />
+          </div>
+
+          <div class="slide-meta-bottom">
+            <span class="tech-spec">FR-400 // OPTIC-85</span>
+          </div>
+        </div>
+      </figure>
+    ))}
+  </div>
+
+  <div class="slider-interface">
+    <div class="nav-cluster">
+      <button class="nav-btn prev" aria-label="Previous">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <path d="M25 30L15 20L25 10" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </button>
+      
+      <div class="arch-counter">
+        <span class="count-num current" id="currentSlide">01</span>
+        <div class="count-divider">
+          <div class="fill" id="progressFill"></div>
+        </div>
+        <span class="count-num total">{String(images.length).padStart(2, "0")}</span>
+      </div>
+
+      <button class="nav-btn next" aria-label="Next">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <path d="M15 30L25 20L15 10" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById("sliderTrack") as HTMLElement | null;
+  const slides = track?.querySelectorAll(".slide") as NodeListOf<HTMLElement>;
+  const counter = document.getElementById("currentSlide") as HTMLElement | null;
+  const progressFill = document.getElementById("progressFill") as HTMLElement | null;
+  const prev = document.querySelector(".nav-btn.prev") as HTMLButtonElement | null;
+  const next = document.querySelector(".nav-btn.next") as HTMLButtonElement | null;
+
+  if (track && slides && slides.length > 0) {
+    let currentIndex = 0;
+    let autoPlayTimer: any = null;
+
+    const updateUI = (index: number) => {
+      if (counter) counter.textContent = String(index + 1).padStart(2, "0");
+      if (progressFill) {
+        const progress = ((index + 1) / slides.length) * 100;
+        progressFill.style.width = `${progress}%`;
+      }
+    };
+
+    const scrollToIndex = (index: number) => {
+      currentIndex = index;
+      const slide = slides[index];
+      if (!slide || !track) return;
+
+      const offset = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+      track.scrollTo({ left: offset, behavior: "smooth" });
+      updateUI(index);
+      resetAutoPlay();
+    };
+
+    const nextSlide = () => {
+      currentIndex = (currentIndex >= slides.length - 1) ? 0 : currentIndex + 1;
+      scrollToIndex(currentIndex);
+    };
+
+    const prevSlide = () => {
+      currentIndex = (currentIndex <= 0) ? slides.length - 1 : currentIndex - 1;
+      scrollToIndex(currentIndex);
+    };
+
+    function startAutoPlay() { autoPlayTimer = setInterval(nextSlide, 5000); }
+    function resetAutoPlay() { if (autoPlayTimer) clearInterval(autoPlayTimer); startAutoPlay(); }
+
+    next?.addEventListener("click", nextSlide);
+    prev?.addEventListener("click", prevSlide);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const target = entry.target as HTMLElement;
+            target.classList.add("is-active");
+            const index = Number(target.dataset.index);
+            currentIndex = index;
+            updateUI(index);
+          } else {
+            entry.target.classList.remove("is-active");
+          }
+        });
+      },
+      { root: track, threshold: 0.6 }
+    );
+
+    slides.forEach((slide) => observer.observe(slide));
+    startAutoPlay();
+  }
+</script>
+
+<style>
+  .project-slider-arch {
+    position: relative;
+    width: 100%;
+    padding: 12vh 0;
+    background: #FCFAF8;
+    overflow: hidden;
+  }
+
+  .slider-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(140, 126, 110, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(140, 126, 110, 0.03) 1px, transparent 1px);
+    background-size: 100px 100px;
+    pointer-events: none;
+  }
+
+  .slider-track {
+    display: flex;
+    gap: 8vw;
+    padding: 0 20vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .slider-track::-webkit-scrollbar { display: none; }
+
+  .slide {
+    flex: 0 0 55vw;
+    scroll-snap-align: center;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0.2;
+    transform: scale(0.9) translateY(20px);
+  }
+
+  .slide.is-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  /* --- ARCHITECTURAL ELEMENTS --- */
+  .slide-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .slide-meta-top {
+    font-family: monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: #8C7E6E;
+  }
+
+  .img-reveal-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    padding: 15px;
+  }
+
+  .architect-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(140, 126, 110, 0.15);
+    transition: transform 1.2s ease;
+  }
+
+  .slide.is-active .architect-frame {
+    transform: scale(1.03);
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.1) contrast(1.02);
+    transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide.is-active img {
+    transform: scale(1.05);
+  }
+
+  .slide-meta-bottom {
+    display: flex;
+    justify-content: flex-end;
+    font-family: monospace;
+    font-size: 0.55rem;
+    color: rgba(140, 126, 110, 0.5);
+    letter-spacing: 0.2em;
+  }
+
+  /* --- UI INTERFACE --- */
+  .slider-interface {
+    margin-top: 8vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-cluster {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    pointer-events: auto;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #2C2926;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.4s ease;
+    opacity: 0.4;
+  }
+
+  .nav-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  .arch-counter {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .count-num {
+    font-family: var(--font-serif, serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    min-width: 30px;
+  }
+
+  .count-divider {
+    width: 120px;
+    height: 1px;
+    background: rgba(140, 126, 110, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .count-divider .fill {
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%;
+    width: 0%;
+    background: #8C7E6E;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* MOBILE */
+  @media (max-width: 1024px) {
+    .slide { flex: 0 0 85vw; }
+    .slider-track { padding: 0 7.5vw; gap: 40px; }
+    .nav-btn { display: none; }
+    .count-divider { width: 60px; }
+  }
+</style>

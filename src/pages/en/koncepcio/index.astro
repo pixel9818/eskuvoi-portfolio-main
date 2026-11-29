@@ -1,0 +1,338 @@
+---
+import KoncepcioLayout from "@/layouts/KoncepcioLayout.astro";
+import { koncepciok } from "@/data/koncepciok";
+import Footer from "@/components/Footer.astro";
+
+const lang = "en";
+const pageMeta = {
+  title: "Archívum — Alkotóműhely",
+  description: "A forma elillanó természetéről.",
+};
+
+/**
+ * 72 PONTOS ULTRA-FINOM GENERÁTOR
+ */
+const genComplexFlowingPath = (offset = 0, seed = 1) => {
+  const points = [];
+  const numPoints = 72; 
+  const center = 0.5;
+  const baseRadius = 0.42;
+
+  const freq1 = 3 + (seed % 4); 
+  const freq2 = 6 + (seed % 6);
+  const freq3 = 12 + (seed % 10); 
+  
+  const amp1 = 0.025;
+  const amp2 = 0.015;
+  const amp3 = 0.005;
+
+  for (let i = 0; i < numPoints; i++) {
+    const angle = (i / numPoints) * Math.PI * 2;
+    const w1 = Math.sin(angle * freq1 + offset) * amp1;
+    const w2 = Math.cos(angle * freq2 - offset * 1.5) * amp2;
+    const w3 = Math.sin(angle * freq3 + offset * 2) * amp3;
+    
+    const radius = baseRadius + w1 + w2 + w3;
+    const x = center + radius * Math.cos(angle);
+    const y = center + radius * Math.sin(angle);
+    points.push({ x: x.toFixed(4), y: y.toFixed(4) });
+  }
+
+  let d = `M ${points[0].x} ${points[0].y} `;
+  for (let i = 0; i < points.length; i++) {
+    const curr = points[i];
+    const next = points[(i + 1) % points.length];
+    const midX = ((parseFloat(curr.x) + parseFloat(next.x)) / 2).toFixed(4);
+    const midY = ((parseFloat(curr.y) + parseFloat(next.y)) / 2).toFixed(4);
+    d += `Q ${curr.x} ${curr.y}, ${midX} ${midY} `;
+  }
+  return d + "Z";
+};
+---
+
+<KoncepcioLayout lang={lang} title={pageMeta.title} description={pageMeta.description}>
+<section class="intro-hero">
+  <div class="logo-container reveal-item">
+    <img src="/logo.webp" alt="Logo" class="top-left-logo">
+  </div>
+
+  <div class="intro-bg">
+    <div class="blob-field">
+      <svg class="blob b1" viewBox="0 0 100 100"><path fill="#dbeafe"><animate attributeName="d" dur="25s" repeatCount="indefinite" values="M30,50 Q30,20 50,20 Q70,20 70,50 Q70,80 50,80 Q30,80 30,50 Z; M25,50 Q25,15 55,25 Q85,35 75,60 Q65,85 45,75 Q25,65 25,50 Z; M30,50 Q30,20 50,20 Q70,20 70,50 Q70,80 50,80 Q30,80 30,50 Z" /></path></svg>
+      <svg class="blob b2" viewBox="0 0 100 100"><path fill="#dcfce7"><animate attributeName="d" dur="20s" repeatCount="indefinite" values="M40,60 Q20,40 40,20 Q60,0 80,20 Q100,40 80,60 Q60,80 40,60 Z; M45,55 Q25,35 50,15 Q75,-5 85,25 Q95,55 75,70 Q55,85 45,55 Z; M40,60 Q20,40 40,20 Q60,0 80,20 Q100,40 80,60 Q60,80 40,60 Z" /></path></svg>
+      <svg class="blob b3" viewBox="0 0 100 100"><path fill="#f3e8ff"><animate attributeName="d" dur="28s" repeatCount="indefinite" values="M20,30 Q40,10 60,30 Q80,50 60,70 Q40,90 20,70 Q0,50 20,30 Z; M15,35 Q35,5 65,25 Q95,45 70,75 Q45,105 10,75 Q-25,45 15,35 Z; M20,30 Q40,10 60,30 Q80,50 60,70 Q40,90 20,70 Q0,50 20,30 Z" /></path></svg>
+      <svg class="blob b4" viewBox="0 0 100 100"><path fill="#fef3c7"><animate attributeName="d" dur="30s" repeatCount="indefinite" values="M50,40 Q70,20 90,40 Q110,60 90,80 Q70,100 50,80 Q30,60 50,40 Z; M55,35 Q75,15 85,45 Q95,75 85,85 Q75,95 45,85 Q15,75 55,35 Z; M50,40 Q70,20 90,40 Q110,60 90,80 Q70,100 50,80 Q30,60 50,40 Z" /></path></svg>
+      <svg class="blob b5" viewBox="0 0 100 100"><path fill="#fbcfe8"><animate attributeName="d" dur="22s" repeatCount="indefinite" values="M45,55 Q55,30 70,40 Q85,50 75,70 Q65,85 45,75 Q25,65 45,55 Z; M40,50 Q50,25 65,35 Q80,45 70,65 Q60,80 40,70 Q20,60 40,50 Z; M45,55 Q55,30 70,40 Q85,50 75,70 Q65,85 45,75 Q25,65 45,55 Z" /></path></svg>
+      <svg class="blob b6" viewBox="0 0 100 100"><path fill="#dcfce7"><animate attributeName="d" dur="15s" repeatCount="indefinite" values="M35,45 Q45,20 60,30 Q75,40 65,60 Q55,75 35,65 Q15,55 35,45 Z; M30,40 Q40,15 55,25 Q70,35 60,55 Q50,70 30,60 Q10,50 30,40 Z; M35,45 Q45,20 60,30 Q75,40 65,60 Q55,75 35,65 Q15,55 35,45 Z" /></path></svg>
+    </div>
+  </div>
+
+  <div class="intro-content reveal-item">
+    <h1 class="atelier">ATELIER</h1>
+    <p class="archive">Visual Concept Designs</p>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Marcellus&display=swap');
+
+  .intro-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .reveal-item {
+    animation: introFade 4s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+  }
+
+  .logo-container {
+    position: absolute;
+    top: clamp(1.5rem, 5vw, 3rem);
+    left: clamp(1.5rem, 5vw, 3rem);
+    z-index: 20;
+  }
+
+  .top-left-logo {
+    width: clamp(80px, 12vw, 150px);
+    height: auto;
+    opacity: 0.8;
+  }
+
+  .intro-bg {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .blob-field {
+    width: 100%;
+    height: 100%;
+    filter: blur(60px);
+    opacity: 0.8;
+  }
+
+  .blob {
+    position: absolute;
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+    width: 80vh; 
+    height: 80vh;
+  }
+
+  .b1 { top: -10%; left: -10%; animation: drift 45s infinite linear; }
+  .b2 { top: 5%; right: -10%; animation: drift 38s infinite linear reverse; }
+  .b3 { bottom: -15%; left: -5%; animation: drift 52s infinite ease-in-out; }
+  .b4 { bottom: -5%; right: -5%; animation: drift 42s infinite ease-in-out reverse; }
+  .b5 { width: 45vh; height: 45vh; top: 20%; left: 15%; animation: drift-alt 35s infinite ease-in-out; }
+  .b6 { width: 40vh; height: 40vh; bottom: 15%; right: 15%; animation: drift-alt 31s infinite linear reverse; }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(20vw, 10vh) rotate(180deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+  }
+
+  @keyframes drift-alt {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-10vw, 20vh); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .intro-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    max-width: 90vw;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+
+  .atelier {
+    font-family: 'Marcellus', serif;
+    font-size: clamp(1.8rem, 8vw, 9.5rem); 
+    letter-spacing: 0.1em; 
+    color: #1a1a19;
+    margin: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .archive {
+    font-family: 'Beth Ellen', cursive;
+    font-size: clamp(0.7rem, 2.5vw, 1.8rem);
+    color: #1a1a19;
+    opacity: 0.6;
+    margin-top: 0.5rem;
+  }
+
+  /* DESKTOP FINOMHANGOLÁS - JAVÍTVA */
+  @media (min-width: 768px) {
+    .blob-field { filter: blur(90px); }
+    .blob { width: 60vw; height: 60vw; }
+    .atelier { letter-spacing: 0.3em; }
+    .archive { 
+      margin-top: -0.5rem; 
+      margin-left: 2%; /* Drasztikusan csökkentve, hogy közelebb maradjon */
+      text-align: left; 
+      display: inline-block; /* Biztosítja a pozicionálást */
+    }
+    .intro-content {
+      text-align: center;
+    }
+  }
+
+  @keyframes introFade {
+    0% { opacity: 0; filter: blur(15px); transform: translateY(20px); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+</style>
+  
+  <div class="paca-grid-wrapper">
+    <main class="blob-grid">
+      {koncepciok.map((k, i) => {
+        const imgClipId = `clip-img-${i}`;
+        const s = i + 42;
+        
+        const steps = [0, 1, 2, 3, 4, 5].map(step => 
+          genComplexFlowingPath((Math.PI * 2 / 6) * step, s)
+        );
+        const pathValues = [...steps, steps[0]].join('; ');
+        const animDuration = (3.5 + Math.random() * 2).toFixed(1);
+
+        return (
+          <article class="paca-card-container">
+            <svg class="svg-defs">
+              <defs>
+                <clipPath id={imgClipId} clipPathUnits="objectBoundingBox">
+                  <path d={steps[0]}>
+                    <animate 
+                      attributeName="d" 
+                      dur={`${animDuration}s`} 
+                      values={pathValues} 
+                      repeatCount="indefinite"
+                      calcMode="linear" 
+                    />
+                  </path>
+                </clipPath>
+              </defs>
+            </svg>
+
+            <a href={`/${lang}/koncepcio/${k.slug}`} class="paca-card-link">
+              <div class="paca-card">
+                <div class="paca-image-container">
+                  <div class="paca-bg-blob" style={`clip-path: url(#${imgClipId});`}></div>
+                  <div class="paca-image-wrap" style={`clip-path: url(#${imgClipId});`}>
+                    <img src={k.image} alt={k.title[lang]} loading="lazy" />
+                  </div>
+                </div>
+
+                <div class="paca-content">
+                  <h2 class="paca-title">{k.title[lang]}</h2>
+                  <p class="paca-desc">{k.excerpt[lang]}</p>
+                  <div class="ink-dot"></div>
+                </div>
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </main>
+  </div>
+  <Footer lang={lang} />
+</KoncepcioLayout>
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@200;300&display=swap');
+
+  :root {
+    --bg-white: #ffffff;
+    --ink-dark: #1a1a19;
+    --ink-wash: rgba(0, 0, 0, 0.04);
+    --font-marcellus: 'Marcellus', serif;
+  }
+
+  body { 
+    background-color: var(--bg-white); 
+    color: var(--ink-dark); 
+    margin: 0; 
+    overflow-x: hidden; 
+  }
+
+  .svg-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+  .paca-grid-wrapper { padding: 8vh 5vw; }
+
+  .blob-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12vh 4vw;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) { .blob-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .blob-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .paca-card-link { text-decoration: none; color: inherit; display: block; }
+  .paca-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  .paca-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .paca-bg-blob {
+    position: absolute;
+    width: 105%;
+    height: 105%;
+    background: var(--ink-wash);
+    z-index: 1;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .paca-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    /* Eltávolítottuk a szürke hátteret, hogy ne üüssön el a színes képtől */
+    background: transparent;
+  }
+
+  .paca-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    /* CSS filterek törölve a természetes színekért */
+    filter: none;
+    transition: transform 0.8s ease;
+    scale: 1.1;
+  }
+
+  .paca-content { max-width: 300px; padding-top: 1rem; }
+  .paca-title { font-family: var(--font-marcellus); font-size: 1.8rem; margin: 0.5rem 0 0.8rem 0; line-height: 1.1; font-weight: 400; }
+  .paca-desc { font-family: var(--font-marcellus); font-size: 1rem; line-height: 1.5; opacity: 0.5; }
+  .ink-dot { width: 4px; height: 4px; background: var(--ink-dark); margin: 1.5rem auto 0; border-radius: 50%; opacity: 0.1; }
+
+  /* HOVER EFFEKTUSOK */
+  .paca-card-link:hover img { 
+    transform: scale(1.05); 
+  }
+  .paca-card-link:hover .paca-bg-blob { 
+    background: rgba(0, 0, 0, 0.06); 
+    transform: scale(1.04); 
+  }
+</style>

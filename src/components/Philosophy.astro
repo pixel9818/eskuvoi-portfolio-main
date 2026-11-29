@@ -1,0 +1,254 @@
+---
+const { pathname } = Astro.url;
+const lang = pathname.startsWith('/en') ? 'en' : 'hu';
+
+const content = {
+  hu: {
+    eyebrow: "Filozófia",
+    titleLine1: "SZIMFÓNIA",
+    titleLine2: "A Pillanatban",
+    text: "Minden mosoly, amit észreveszek, minden siker, amit együtt élünk át... egyszerüen felbecsülhetetlen érzés. Érzem, hogy minden apró pillanat, minden együtt megélt élmény gazdagít, és értelmet ad annak, amit csinálok. Valahol érzem, hogy minden új nap hozhat valami váratlant, ami csendesen formálja a további utat..."
+  },
+  en: {
+    eyebrow: "Philosophy",
+    titleLine1: "SYMPHONY",
+    titleLine2: "In the Moment",
+    text: "Every smile I notice, every success we share... they feel absolutely priceless. I can feel how each tiny moment, each experience we live together, enriches me and gives meaning to what I do. And somehow, I sense that every new day might bring something unexpected, quietly shaping the path ahead..."
+  }
+};
+
+const t = content[lang];
+---
+
+<section class="ws-philosophy">
+  <div class="ws-philosophy-container">
+    
+    <div class="ws-philosophy-content">
+      <p class="ws-philosophy-eyebrow">
+        {t.eyebrow}
+      </p>
+
+      <h2 class="ws-philosophy-title">
+        <span class="ws-line-1">{t.titleLine1}</span>
+        <span class="ws-line-2-script">{t.titleLine2}</span>
+      </h2>
+
+      <div class="ws-text-wrapper">
+        <p class="ws-philosophy-text">
+          {t.text}
+        </p>
+      </div>
+    </div>
+
+    <div class="ws-profile-aside">
+      <div class="ws-profile-frame">
+        <img src="/egyuttmukodes/profile_philoshopy.png" alt="Papp Ferenc" class="ws-profile-img" />
+        <div class="ws-frame-border"></div>
+      </div>
+      <p class="ws-profile-name">papp ferenc</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&family=Inter:wght@300;400&display=swap');
+
+  :root {
+    --ws-accent: #B5A48B;
+    --ws-beige: #F9F7F2;
+    --ws-dark: #1a1a1a;
+    --ws-border: rgba(0, 0, 0, 0.08);
+    --font-marcellus: "Marcellus", serif;
+    --font-script: "Beth Ellen", cursive;
+    --font-sans: "Inter", sans-serif;
+  }
+
+  .ws-philosophy {
+    min-height: 100vh;
+    padding: clamp(4rem, 10vh, 8rem) clamp(2rem, 5vw, 6rem);
+    background-color: var(--ws-beige);
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-marcellus);
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  html.loaded .ws-philosophy {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ws-philosophy-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(4rem, 8vw, 10rem);
+    align-items: center;
+  }
+
+  .ws-philosophy-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ws-philosophy-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--ws-accent);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    opacity: 0.7;
+  }
+
+  .ws-philosophy-eyebrow::before {
+    content: "";
+    width: 35px;
+    height: 1px;
+    background: var(--ws-accent);
+    opacity: 0.4;
+  }
+
+  .ws-philosophy-title {
+    margin-bottom: 4rem;
+    line-height: 0.85;
+  }
+
+  .ws-line-1 {
+    display: block;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    letter-spacing: 0.2em;
+    color: var(--ws-dark);
+    text-transform: uppercase;
+  }
+
+  .ws-line-2-script {
+    display: block;
+    font-family: var(--font-script);
+    font-size: clamp(1.5rem, 3.5vw, 3rem);
+    color: var(--ws-accent);
+    padding-left: clamp(3rem, 10vw, 8rem);
+    margin-top: -0.6em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ws-text-wrapper {
+    padding-left: clamp(3rem, 10vw, 8rem);
+    border-left: 1px solid var(--ws-border);
+    margin-top: 3rem;
+  }
+
+  .ws-philosophy-text {
+    font-family: var(--font-script);
+    max-width: 580px;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 2;
+    color: var(--ws-dark);
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  /* --- PROFIL STÍLUSOK --- */
+  .ws-profile-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ws-profile-frame {
+    position: relative;
+    width: clamp(240px, 20vw, 320px);
+    aspect-ratio: 4 / 5;
+    margin-bottom: 2rem;
+  }
+
+  .ws-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) contrast(105%);
+    z-index: 1;
+    position: relative;
+  }
+
+  .ws-frame-border {
+    position: absolute;
+    top: 15px;
+    right: -15px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--ws-accent);
+    opacity: 0.5;
+    z-index: 0;
+  }
+
+  .ws-profile-name {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--ws-dark);
+    margin-bottom: 3rem;
+  }
+
+  .ws-philosophy-mark {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .ws-philosophy-mark span {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--ws-accent);
+    border-radius: 50%;
+    background-color: transparent;
+    animation: ws-breath 6s ease-in-out infinite;
+  }
+
+  .ws-philosophy-mark span:nth-child(2) {
+    animation-delay: 0.6s;
+    transform: translateX(-15px);
+  }
+
+  .ws-philosophy-mark span:nth-child(3) {
+    animation-delay: 1.2s;
+  }
+
+  @keyframes ws-breath {
+    0%   { opacity: 0.1; transform: scale(0.8); }
+    50%  { opacity: 0.4; transform: scale(1.4); background-color: var(--ws-accent); }
+    100% { opacity: 0.1; transform: scale(0.8); }
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 1024px) {
+    .ws-philosophy-container { 
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+    .ws-philosophy-content { order: 1; }
+    .ws-profile-aside { order: 2; margin-top: 4rem; }
+    .ws-text-wrapper { border-left: none; padding-left: 0; }
+    .ws-line-2-script { padding-left: 0; }
+    .ws-philosophy-mark { flex-direction: row; gap: 2rem; }
+    .ws-philosophy-mark span:nth-child(2) { transform: none; }
+  }
+
+  @media (max-width: 768px) {
+    .ws-line-1 { letter-spacing: 0.1em; }
+    .ws-profile-frame { width: 280px; }
+  }
+</style>

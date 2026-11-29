@@ -1,0 +1,32 @@
+---
+import ProjectGrid from "@/components/portfolio/ProjectGrid.astro";
+import { getCollection } from "astro:content";
+import PortfolioLayout from "@/layouts/PortfolioLayout.astro";
+import enCopy from "@/i18n/en";
+
+const lang = "en";
+const copy = enCopy;
+
+/* 🔹 Lekérjük a magyar projekteket */
+const rawProjects = await getCollection("projects", ({ id }) =>
+  id.endsWith(`${lang}.md`)
+);
+
+/* 🔹 Átalakítjuk, hogy a 'slug' csak a mappa neve legyen */
+const projects = rawProjects.map((p) => ({
+  ...p,
+  slug: p.id.split('/')[0], // "olivia_terra/hu.md" -> "olivia_terra"
+}));
+
+const pageMeta = {
+  title: "Portfolio",
+  description: "Esküvői Szimfóniák portfolio – visual style, mood, story",
+};
+---
+
+<PortfolioLayout lang={lang} title={pageMeta.title} description={pageMeta.description}>
+  <main class="portfolio">
+    {/* Átadjuk a tisztított projekt listát */}
+    <ProjectGrid projects={projects} lang={lang} />
+  </main>
+</PortfolioLayout>

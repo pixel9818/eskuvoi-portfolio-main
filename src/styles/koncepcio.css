@@ -1,0 +1,156 @@
+/* ================= CONCEPT LIST ================= */
+
+.concepts {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 12vw, 10rem);
+  padding: clamp(4rem, 10vw, 7rem) var(--page-gutter);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ================= CARD ================= */
+
+.concept-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 1.4s ease forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= MEDIA ================= */
+
+.concept-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: #f6f5f3;
+}
+
+/* IMAGE */
+.concept-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  transition: transform 2.2s ease;
+}
+
+/* ================= LIGHT WASH ================= */
+
+.concept-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.05),
+      rgba(255,255,255,0.12) 55%,
+      rgba(0,0,0,0.18)
+    );
+
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+/* ================= TEXT – MOBILE ================= */
+
+.concept-meta {
+  margin-top: clamp(1.6rem, 4vw, 2.4rem);
+  text-align: center;
+}
+
+.concept-meta h2 {
+  font-family: var(--font-main);
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--black-soft);
+}
+
+.concept-meta p {
+  margin: 0.8rem 0 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--black-muted);
+  opacity: 0.65;
+}
+
+/* ================================================= */
+/* ================= DESKTOP – FINE ART ============= */
+/* ================================================= */
+
+@media (hover: hover) and (min-width: 1024px) {
+
+  .concept-meta {
+    position: absolute;
+    inset: auto auto 12% 8%;
+    margin: 0;
+
+    max-width: 420px;
+    text-align: left;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 1.1s ease,
+      transform 1.4s ease;
+
+    pointer-events: none;
+  }
+
+  .concept-meta h2 {
+    color: #fff;
+    text-shadow:
+      0 8px 28px rgba(0,0,0,0.45);
+  }
+
+  .concept-meta p {
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* HOVER – VERY SUBTLE */
+
+  .concept-card:hover .concept-meta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .concept-card:hover .concept-media::after {
+    opacity: 1;
+  }
+
+  .concept-card:hover .concept-media img {
+    transform: scale(1.02);
+  }
+}
+
+/* ================= ASPECT RATIO ================= */
+
+@media (min-width: 1024px) {
+  .concept-media {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media (min-width: 1280px) {
+  .concept-media {
+    aspect-ratio: 2.8 / 1;
+  }
+}

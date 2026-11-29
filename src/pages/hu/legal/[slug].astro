@@ -1,0 +1,375 @@
+---
+import { getCollection } from 'astro:content';
+import NavBar from '@/components/NavBar.astro';
+import LanguageSwitch from '@/components/LanguageSwitch.astro';
+import en from "@/i18n/en";
+import hu from "@/i18n/hu";
+const { lang = "hu" } = Astro.props;
+
+const copy = lang === 'en' ? en : hu;
+
+export async function getStaticPaths() {
+  const legalDocs = await getCollection('jogi');
+  const huDocs = legalDocs.filter(entry => entry.id.startsWith('hu/'));
+
+  return huDocs.map(entry => {
+    const cleanSlug = entry.slug.split('/').pop();
+    const category = entry.id.split('/')[1]; 
+    
+    const siblings = huDocs
+      .filter(doc => doc.id.includes(`hu/${category}/`))
+      .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+
+    const currentDoc = siblings.find(doc => doc.data.status === 'current');
+
+    return {
+      params: { slug: cleanSlug },
+      props: { entry, siblings, currentDoc, lang: "hu" },
+    };
+  });
+}
+
+const { entry, siblings, currentDoc } = Astro.props;
+const { Content } = await entry.render();
+const isArchive = entry.data.status !== 'current';
+---
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{entry.data.title} v{entry.data.version} | Esküvői Szimfóniák</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@200;300;400;500;600&display=swap');
+
+        :root {
+            --bg: #fcfcfc;
+            --sidebar-bg: #ffffff;
+            --card-bg: #ffffff;
+            --fg: #1a1a1a;
+            --accent: #777777;
+            --border: #eeeeee;
+            --legal-gray: #f8f8f8;
+            --shadow: 0 4px 20px rgba(0,0,0,0.03);
+            --archive-red: #991b1b;
+            --archive-bg: #fff1f2;
+            --current-green: #166534;
+            --current-bg: #f0fdf4;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        * { box-sizing: border-box; }
+
+        .wrapper { 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+            width: 100%; 
+        }
+        
+        @media (min-width: 1024px) { 
+            .wrapper { 
+                flex-direction: row; 
+                align-items: flex-start;
+            } 
+        }
+
+        /* --- STICKY SIDEBAR (HARMÓNIA AZ ELSŐVEL) --- */
+        nav { 
+            background: var(--sidebar-bg);
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+            padding: 40px 20px;
+            z-index: 100;
+        }
+
+        @media (min-width: 1024px) {
+            nav { 
+                width: 380px; /* Az elsőhöz közelebbi szélesség */
+                height: 100vh; 
+                position: sticky; 
+                top: 0; 
+                left: 0;
+                border-right: 1px solid var(--border);
+                border-bottom: none;
+                padding: 60px 40px;
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+            }
+        }
+
+        .sidebar-label { 
+            font-size: 11px; /* Az elsőhöz igazított méret */
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 0.15em; 
+            color: var(--fg); 
+            margin-bottom: 40px; 
+            display: block;
+        }
+
+        .archive-list { list-style: none; margin: 0; padding: 0; flex-grow: 1; }
+        .archive-item { margin-bottom: 30px; }
+        
+        .archive-link { 
+            text-decoration: none; 
+            display: flex; 
+            flex-direction: column;
+            color: var(--accent);
+            transition: all 0.2s ease;
+        }
+        
+        .archive-link span:first-child { font-size: 14px; margin-bottom: 4px; font-weight: 400; }
+        .archive-link span:last-child { font-size: 11px; opacity: 0.7; }
+
+        .archive-link:hover { color: var(--fg); }
+
+        .is-current-block { 
+            color: var(--current-green) !important; 
+            border-left: 3px solid var(--current-green);
+            padding-left: 15px;
+        }
+        
+        .archive-link.active { 
+            color: var(--fg); 
+            font-weight: 500; 
+            border-left: 3px solid var(--fg); 
+            padding-left: 15px; 
+        }
+
+        .back-btn { 
+            text-decoration: none; 
+            color: var(--accent); 
+            font-size: 10px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.2em; 
+            margin-top: auto; 
+            padding-top: 30px;
+            display: inline-block;
+        }
+
+        /* --- CONTENT AREA --- */
+        main { flex: 1; padding: 40px 20px; background: var(--bg); }
+        @media (min-width: 1024px) { main { padding: 80px 8% 120px 8%; } }
+
+        /* --- ARCHIVE WARNING BOX --- */
+        .archive-warning {
+            background: var(--archive-bg);
+            border-left: 4px solid var(--archive-red);
+            padding: 32px;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .warning-text-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--archive-red);
+        }
+
+        .warning-title {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+
+        .warning-desc {
+            display: block;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* --- GOMB STÍLUS (INDEX.ASTRO HARMÓNIA) --- */
+        .btn-style {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--fg);
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border: 1px solid var(--fg);
+            transition: all 0.3s ease;
+            width: fit-content;
+            cursor: pointer;
+        }
+
+        .btn-style:hover {
+            background: transparent;
+            color: var(--fg);
+        }
+
+        .btn-style svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-style:hover svg {
+            transform: translateX(5px);
+        }
+
+        header { margin-bottom: 70px; }
+        h1 { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: clamp(2.4rem, 5vw, 4rem); 
+            font-weight: 300; 
+            margin-bottom: 40px; 
+            line-height: 1.1;
+            color: #000; 
+        }
+
+        .meta-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+            gap: 30px; 
+            padding-top: 30px; 
+            border-top: 1px solid var(--border); 
+        }
+        .meta-item span { 
+            display: block; 
+            font-size: 9px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.15em; 
+            color: var(--accent); 
+            margin-bottom: 8px; 
+        }
+        .meta-item p { font-size: 13px; font-weight: 500; }
+
+        .content-body { 
+            font-size: 16px; 
+            font-weight: 300;
+            color: #333; 
+            max-width: 850px; 
+            line-height: 1.85; 
+        }
+        .content-body :global(h3) { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: 1.8rem; 
+            margin: 50px 0 25px; 
+            font-weight: 400; 
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .footer-actions { margin-top: 100px; }
+
+        @media print { 
+            nav { display: none; } 
+            main { padding: 0; } 
+            .btn-style { display: none; }
+        }
+    </style>
+</head>
+<body>
+<LanguageSwitch current={lang} />
+    <NavBar copy={copy} lang={lang}/>
+    <div class="wrapper">
+        <nav>
+            <span class="sidebar-label">Archivált<br>dokumentumok tára</span>
+            
+            <ul class="archive-list">
+                {siblings.map(doc => {
+                    const docSlug = doc.slug.split('/').pop();
+                    const isActive = docSlug === Astro.params.slug;
+                    const isCurrent = doc.data.status === 'current';
+                    return (
+                        <li class="archive-item">
+                            <a href={`/hu/legal/${docSlug}`} class={`archive-link ${isActive ? 'active' : ''} ${isCurrent ? 'is-current-block' : ''}`}>
+                                <span>v{doc.data.version} {isCurrent ? '(Aktuális)' : ''}</span>
+                                <span>{doc.data.date} – {doc.data.dateexp || 'Visszavonásig'}</span>
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+            
+            <a href="/hu/legal" class="back-btn">← Vissza a jogi dokumentumtárba</a>
+        </nav>
+
+        <main>
+            {isArchive && (
+                <div class="archive-warning">
+                    <div class="warning-text-wrapper">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <div>
+                            <span class="warning-title">Archivált dokumentum</span>
+                            <span class="warning-desc">Ez a verzió már nem hatályos. A benne foglalt feltételek az újabb szerződéskötésekre már nem érvényesek.</span>
+                        </div>
+                    </div>
+                    
+                    {currentDoc && (
+                        <a href={`/hu/legal/${currentDoc.slug.split('/').pop()}`} class="btn-style">
+                            <span>Hatályos verzió megtekintése</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    )}
+                </div>
+            )}
+
+            <header>
+                <h1>{entry.data.title}</h1>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span>Verziószám</span>
+                        <p>v{entry.data.version}</p>
+                    </div>
+                    <div class="meta-item">
+                        <span>Hatályba lépés</span>
+                        <p>{entry.data.date}</p>
+                    </div>
+                    <div class="meta-item">
+                        <span>Érvényesség vége</span>
+                        <p>{entry.data.dateexp || 'Jelenleg is hatályos'}</p>
+                    </div>
+                    <div class="meta-item">
+                        <span>Státusz</span>
+                        <p style={isArchive ? "color: var(--archive-red)" : "color: var(--current-green)"}>
+                            {isArchive ? 'Archivált verzió' : 'Hatályos'}
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <article class="content-body">
+                <Content />
+            </article>
+
+            {entry.data.pdf && (
+                <div class="footer-actions">
+                    <a href={entry.data.pdf} download class="btn-style">
+                        <span>Letöltés (PDF) - v{entry.data.version} ({isArchive ? 'Archivált' : 'Hatályos'})</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </a>
+                </div>
+            )}
+        </main>
+    </div>
+
+</body>
+</html>

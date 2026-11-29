@@ -1,0 +1,750 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Footer from "../Footer.astro";
+
+const { projects: initialProjects, lang } = Astro.props as {
+  lang: "hu" | "en";
+  projects: CollectionEntry<"projects">[];
+};
+
+// 1. RENDEZÉS DÁTUM SZERINT
+const projects = initialProjects.sort((a, b) => {
+  const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+  const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+  return dateB - dateA;
+});
+
+// 2. SZÁMLÁLÓ ELŐKÉSZÍTÉSE (Csak a valódi projektekhez)
+const realProjectsCount = projects.filter(p => {
+  const cat = p.data.category.toLowerCase();
+  return !cat.includes('koncept') && !cat.includes('concept');
+}).length;
+
+// Segédváltozó, amit a cikluson kívül definiálunk
+let currentRealIndex = 0;
+
+const getSlug = (project: any) => project.id.split('/')[0];
+const layouts = ['arch-split-left', 'arch-centered-frame', 'arch-split-right', 'arch-editorial-grid'];
+const unbuiltText = lang === "hu" ? "TERVEZETT VIZUÁLIS KONCEPCIÓ" : "PLANNED VISUAL CONCEPT";
+
+// Központi szótár az összes felirathoz
+const t = {
+  hu: {
+    fineArt: "Művészet",
+    editorial: "Editorial",
+    curated: "Válogatott",
+    sequences: "történetek",
+    introSub: "Finom elegancia és őszinte pillanatok a fények geometriájában.",
+    projectNo: "Sorszám",
+    classification: "Osztályozás",
+    research: "Koncepció & Design",
+    phase: "FÁZIS",
+    est: "Kelt,",
+    viewConcept: "Koncepció megtekintése",
+    viewSeries: "Galéria megtekintése",
+    contact: "KAPCSOLAT",
+    proposal: "Ajánlatkérés",
+    chapter: "Írjunk egy új fejezetet",
+    vision: "oszd meg velem a víziód",
+    built: "Esküvői Szimfóniák",
+    category: "Kategória",
+  },
+  en: {
+    fineArt: "Fine Art",
+    editorial: "Editorial",
+    curated: "Curated",
+    sequences: "sequences",
+    introSub: "Fine elegance and honest moments captured in the geometry of light.",
+    projectNo: "Project No.",
+    classification: "Classification",
+    research: "Concept & Design",
+    phase: "PHASE",
+    est: "EST.",
+    viewConcept: "View Concept",
+    viewSeries: "View Gallery",
+    contact: "CONTACT",
+    proposal: "Request a Proposal",
+    chapter: "Let's write a new chapter",
+    vision: "share your vision with me",
+    built: "Esküvői Szimfóniák",
+    category: "Category",
+  }
+}[lang];
+
+---
+
+<section class="architectural-portfolio">
+  
+  {/* --- HEADER SZEKCIÓ (Változatlan) --- */}
+  <header class="portfolio-intro-luxe">
+    <div class="bg-accent-text" aria-hidden="true">Gallery</div>
+    <div class="intro-content">
+      <div class="intro-top">
+        <div class="luxe-eyebrow">
+          <span class="char-spacing">{t.fineArt}</span>
+          <span class="dot"></span>
+          <span class="char-spacing">{t.editorial}</span>
+        </div>
+      </div>
+      <div class="main-title-wrap">
+        <h2 class="editorial-title">
+          <span class="title-line line-top">
+            <span class="serif-light">{t.curated}</span>
+          </span>
+          <span class="title-line line-bottom">
+            <span class="serif-italic">{t.sequences}</span>
+          </span>
+        </h2>
+      </div>
+      <div class="intro-footer">
+        <div class="vertical-line-wrap">
+          <div class="line"></div>
+        </div>
+        <p class="intro-subtext">
+          {t.introSub}
+        </p>
+      </div>
+    </div>
+    <div class="side-meta">
+      <span class="year">EST. MMXXIV</span>
+    </div>
+  </header>
+
+  {/* --- GRID RENDSZER --- */}
+  <div class="stories-container">
+    {
+      (() => {
+        let realProjectCounter = 0;
+
+        return projects.map((project, index) => {
+          // KONCEPT ELLENŐRZÉSE
+          const isConcept = project.data.category.toLowerCase().includes('koncept') || 
+                            project.data.category.toLowerCase().includes('concept');
+
+          // LAYOUT MEGHATÁROZÁSA
+          const currentLayout = isConcept ? 'arch-centered-frame' : layouts[index % layouts.length];
+
+          // SORSZÁM SZÁMÍTÁSA
+          let displayNo = "—"; 
+          if (!isConcept) {
+            displayNo = String(realProjectsCount - realProjectCounter).padStart(3, '0');
+            realProjectCounter++;
+          }
+
+          // DÁTUM FORMÁZÁSA
+          const rawDate = project.data.date;
+          let formattedDate = "2024 / 01";
+          if (rawDate) {
+            const d = new Date(rawDate);
+            if (!isNaN(d.getTime())) {
+              formattedDate = d.toLocaleDateString('en-GB', { 
+                year: 'numeric', 
+                month: '2-digit' 
+              }).replace(/\//g, ' / ');
+            }
+          }
+
+          return (
+            <a 
+              href={`/${lang}/portfolio/${getSlug(project)}`} 
+              class={`arch-story-item ${currentLayout} ${isConcept ? 'is-concept' : ''}`}
+              style={`--unbuilt-label: "${unbuiltText}";`} 
+            >
+              {isConcept && <div class="concept-editorial-frame"></div>}
+              
+<aside class="arch-meta">
+  {/* 1. Meta blokk: Koncepció esetén 'Sorszám', egyébként 'Kategória + Sorszám' */}
+  <div class="meta-block">
+    <span class="label">
+      {isConcept ? t.projectNo : project.data.category}
+    </span>
+    <span class="value">
+      {isConcept ? displayNo : `#${displayNo}`}
+    </span>
+  </div>
+
+  {/* 2. Meta blokk: CSAK koncepció esetén látszik az Osztályozás/Design */}
+  {isConcept && (
+    <div class="meta-block">
+      <span class="label">{t.classification}</span>
+      <span class="value">{t.research}</span>
+    </div>
+  )}
+
+  {/* 3. Meta blokk: Technikai adatok (Változatlan: Fázis vagy Dátum) */}
+  <div class="meta-block tech-specs">
+    <div class="h-line"></div>
+    <span class="value">
+      {isConcept 
+        ? `${t.phase} // 01` 
+        : `${t.est} ${formattedDate}`
+      }
+    </span>
+  </div>
+</aside>
+
+              <div class="arch-visual-wrap">
+                <div class="frame-border"></div>
+                <div class="image-inner">
+                  <img src={project.data.cover} alt={project.data.title} loading="lazy" />
+                  <div class="image-overlay"></div>
+                </div>
+              </div>
+
+              <div class="arch-content">
+                <h3 class="arch-project-title">
+                  <span class="main">{project.data.title}</span>
+                </h3>
+                
+                {project.data.description && (
+                  <p class="arch-description">{project.data.description}</p>
+                )}
+
+                <div class="explore-link">
+                  <span class="text">
+                    {isConcept ? t.viewConcept : t.viewSeries}
+                  </span>
+                  <div class="arrow-line"></div>
+                </div>
+              </div>
+            </a>
+          );
+        });
+      })()
+    }
+  </div>
+  
+</section>
+  <Footer lang={lang} />
+
+<style>
+  /* =========================================
+     PERFORMANCE OPTIMIZATIONS (GPU)
+     ========================================= */
+  .arch-story-item, 
+  .image-inner, 
+  .image-inner img,
+  .frame-border,
+  .concept-editorial-frame {
+    /* Hardveres gyorsítás bekapcsolása */
+    backface-visibility: hidden; 
+    transform: translateZ(0);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* =========================================
+     1. INTRO & HEADER STYLES
+     ========================================= */
+  .portfolio-intro-luxe {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: #FCFAF8;
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  .bg-accent-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(0); /* GPU fix */
+    font-family: var(--font-serif, serif);
+    font-size: 30vw;
+    color: rgba(184, 168, 154, 0.05);
+    font-style: italic;
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+    will-change: opacity; /* Jelezzük a böngészőnek */
+    animation: pulseGlow 8s ease-in-out infinite;
+  }
+
+  .intro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 5vw;
+  }
+
+  .luxe-eyebrow {
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.65rem;
+    letter-spacing: 0.8em;
+    text-transform: uppercase;
+    color: #8C7E6E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 5vh;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards 0.5s;
+  }
+
+  .luxe-eyebrow .dot {
+    width: 4px;
+    height: 4px;
+    background: #8C7E6E;
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .editorial-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Növeljük a sormagasságot, hogy az ékezetek elférjenek */
+    line-height: 1.1; 
+    margin: 0;
+  }
+
+ .title-line { 
+    display: block; 
+    /* Adjunk egy kis belső margót (padding), hogy az ékezetek ne vágódjanak le */
+    padding-top: 0.1em;
+    padding-bottom: 0.1em;
+    margin-top: -0.1em;
+    margin-bottom: -0.1em;
+    overflow: visible; /* VAGY hagyd hidden-en, de a padding megvédi */
+  }
+
+  .serif-light {
+    font-family: var(--font-serif, serif);
+    font-size: clamp(3.5rem, 11vw, 9.5rem);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: #2C2926;
+    display: inline-block;
+    /* Biztosítjuk, hogy az ékezeteknek legyen helye a kereten belül */
+    line-height: 1.2; 
+    transform: translateY(110%);
+    animation: revealUp 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards 0.8s;
+  }
+
+  .serif-italic {
+    font-family: var(--font-serif, serif);
+    font-size: clamp(4.5rem, 14vw, 12rem);
+    font-style: italic;
+    font-weight: 300;
+    color: #8C7E6E;
+    /* Az ékezetes 'ö' és 'é' miatt fontos a tágasabb sormagasság */
+    line-height: 1.2;
+    margin-top: -1vh; 
+    padding-left: 3vw;
+    display: inline-block;
+    transform: translateY(110%);
+    animation: revealUp 2s cubic-bezier(0.19, 1, 0.22, 1) forwards 1s;
+  }
+
+  .intro-footer {
+    margin-top: 8vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards 1.8s;
+  }
+
+  .vertical-line-wrap {
+    height: 70px;
+    width: 1px;
+    background: rgba(140, 126, 110, 0.2);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vertical-line-wrap .line {
+    width: 100%;
+    height: 100%;
+    background: #8C7E6E;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: lineScroll 3s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+
+  .intro-subtext {
+    font-family: var(--font-serif, serif);
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 420px;
+    color: #4A4540;
+    opacity: 0.8;
+  }
+
+  .side-meta {
+    position: absolute;
+    right: 3vw;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.55rem;
+    letter-spacing: 0.6em;
+    color: #8C7E6E;
+    opacity: 0.4;
+  }
+
+  /* --- ANIMATIONS --- */
+  @keyframes revealUp { to { transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes lineScroll {
+    0% { transform: translateY(-100%); }
+    50% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.03; }
+    50% { opacity: 0.07; }
+  }
+
+  @media (max-width: 768px) {
+    .serif-light { font-size: 3rem; }
+    .serif-italic { font-size: 4rem; padding-left: 0; }
+    .bg-accent-text { font-size: 45vw; }
+    .side-meta { display: none; }
+    .vertical-line-wrap { height: 50px; }
+  }
+
+  /* =========================================
+     2. BASE GRID & LAYOUTS
+     ========================================= */
+  .architectural-portfolio {
+    background-color: #FCFAF8;
+    padding-bottom: 20vh;
+  }
+
+  .stories-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 5vw;
+    display: flex;
+    flex-direction: column;
+    gap: 25vh;
+  }
+
+  .arch-story-item {
+    display: grid;
+    grid-template-columns: 150px 1.2fr 1fr;
+    gap: 60px;
+    text-decoration: none;
+    color: var(--color-text, #2C2926);
+    align-items: center;
+    position: relative;
+    /* Fontos: A hover effekt csak a backgroundot érintse itt */
+    transition: background-color 0.3s ease;
+  }
+
+  .arch-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .meta-block .label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8C7E6E;
+    margin-bottom: 6px;
+  }
+
+  .meta-block .value {
+    font-family: monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  .tech-specs .h-line {
+    width: 30px;
+    height: 1px;
+    background: #D9D2C9;
+    margin-bottom: 12px;
+  }
+
+  .arch-visual-wrap {
+    position: relative;
+    padding: 25px;
+    will-change: transform; /* GPU optimalizálás */
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .frame-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(140, 126, 110, 0.2);
+    will-change: transform;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .image-inner {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    /* Árnyék optimalizálás: kisebb szórás */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  }
+
+  .image-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2);
+    /* Itt a kulcs: megmondjuk mit animálunk */
+    will-change: transform, filter;
+    transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  }
+
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(140, 126, 110, 0.05);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .arch-project-title { margin-bottom: 2rem; }
+  .arch-project-title .main {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .arch-description {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #4A4540;
+    opacity: 0.7;
+    max-width: 400px;
+    margin-bottom: 3rem;
+  }
+
+  .explore-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    color: #8C7E6E;
+  }
+
+  .arrow-line {
+    width: 60px;
+    height: 1px;
+    background: #8C7E6E;
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* --- SPECIFIC LAYOUTS --- */
+  .arch-centered-frame {
+    grid-template-columns: 1fr;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .arch-centered-frame .arch-meta { flex-direction: row; justify-content: center; gap: 60px; margin-bottom: 4vh; }
+  .arch-centered-frame .arch-content { display: flex; flex-direction: column; align-items: center; }
+  .arch-centered-frame .arch-visual-wrap { width: 80%; margin: 0 auto; }
+
+  .arch-split-right {
+    grid-template-columns: 1fr 1.2fr 150px;
+    direction: ltr;
+  }
+  .arch-split-right .arch-content { order: 1; text-align: right; }
+  .arch-split-right .arch-visual-wrap { order: 2; }
+  .arch-split-right .arch-meta { order: 3; align-items: flex-end; }
+  .arch-split-right .explore-link { justify-content: flex-end; }
+
+  /* --- BASE HOVER EFFECTS (GPU Optimized) --- */
+  /* Csak azt animáljuk ami változik, és csak akkor, HA NEM KONCEPT */
+  .arch-story-item:not(.is-concept):hover .frame-border { transform: scale(1.03); }
+  .arch-story-item:not(.is-concept):hover .image-inner img { transform: scale(1.05); filter: grayscale(0); }
+  .arch-story-item:hover .arrow-line { transform: scaleX(1.5); }
+
+  /* =========================================
+     3. CONCEPT / VISION OVERRIDES
+     ========================================= */
+
+  /* Alap konténer */
+  .arch-story-item.is-concept {
+    padding: 8vh 5vw;
+    background: rgba(140, 126, 110, 0.03);
+    border-top: 1px solid rgba(140, 126, 110, 0.1);
+    border-bottom: 1px solid rgba(140, 126, 110, 0.1);
+    /* Ezt levettem, mert a padding transition nagyon szaggat */
+    /* transition: background 0.8s ease; */
+  }
+
+  .is-concept:hover {
+    background: rgba(140, 126, 110, 0.05);
+  }
+
+  /* Kép mérete: kisebb és művészibb */
+  .is-concept .arch-visual-wrap {
+    transform: scale(0.85);
+    filter: sepia(0.2) contrast(1.05); /* Kicsit visszavettem a contrastból a teljesítményért */
+    will-change: transform, filter;
+  }
+
+  /* FONTOS: Concept Hover Performance */
+  .arch-story-item.is-concept:hover .image-inner img {
+    /* Csak finom változás, nem teljes csere */
+    transform: scale(1.02);
+  }
+
+  /* Az editorial keret */
+  .concept-editorial-frame {
+    position: absolute;
+    inset: 4vh 2vw;
+    border: 1px solid rgba(140, 126, 110, 0.15);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Tipográfia */
+  .is-concept .arch-project-title .main {
+    font-size: clamp(1.5rem, 3vw, 2.8rem);
+    letter-spacing: 0.1em;
+    font-style: normal;
+    text-transform: uppercase;
+    color: #8C7E6E;
+  }
+
+  /* Dekor szöveg */
+  .is-concept::after {
+    content: var(--unbuilt-label);
+    position: absolute;
+    bottom: 6vh;
+    left: 5vw;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.5rem;
+    letter-spacing: 0.8em;
+    color: rgba(140, 126, 110, 0.4);
+    pointer-events: none;
+  }
+
+  /* Layout korrekciók Koncept esetén */
+  .arch-split-right.is-concept::after {
+    left: auto; 
+    right: 5vw;
+  }
+  
+  .arch-split-right.is-concept .arch-content {
+    text-align: right;
+  }
+
+  .arch-centered-frame.is-concept .arch-visual-wrap {
+    width: 60%;
+  }
+  
+  .arch-centered-frame.is-concept::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* =========================================
+     4. RESPONSIVE
+     ========================================= */
+  @media (max-width: 1024px) {
+    .stories-container { gap: 10vh; }
+
+    .arch-story-item {
+      grid-template-columns: 1fr !important;
+      gap: 30px;
+      direction: ltr !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    /* Általános Meta (nem koncept oldalaknál) */
+    .arch-meta {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: flex-end !important;
+      width: 100% !important;
+      order: 1 !important;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(140, 126, 110, 0.1);
+    }
+
+    .meta-block .h-line { display: none !important; }
+    .arch-visual-wrap { order: 2 !important; padding: 10px; width: 100%; }
+    .arch-content { order: 3 !important; text-align: left !important; }
+
+    /* --- KONCEPT SPECIFIKUS MOBIL FELÜLBÍRÁLÁS --- */
+    .is-concept { 
+      padding: 6vh 5vw !important;
+      margin-left: -5vw !important;
+      margin-right: -5vw !important;
+      width: 100vw !important;
+      background: rgba(140, 126, 110, 0.05) !important;
+      border-left: none !important;
+      border-right: none !important;
+    }
+
+    .is-concept .arch-meta {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-bottom: none !important;
+      margin-bottom: 20px !important;
+    }
+
+    /* Sorszám és Fázis elrejtése */
+    .is-concept .arch-meta .meta-block:first-child,
+    .is-concept .arch-meta .meta-block:last-child {
+      display: none !important;
+    }
+
+    .is-concept .arch-meta .meta-block {
+      text-align: center !important;
+      width: 100% !important;
+    }
+
+    .is-concept .arch-content {
+      text-align: center !important; /* Felülbírálja az általános balra zárást */
+    }
+
+    .is-concept .explore-link {
+      justify-content: center !important;
+    }
+
+    .is-concept .arch-visual-wrap {
+      transform: scale(1) !important;
+      filter: none !important;
+    }
+
+    .concept-editorial-frame, .is-concept::after { display: none !important; }
+  }
+
+  /* --- MOBIL FINOMÍTÁS (768px alatt) --- */
+  @media (max-width: 768px) {
+    .arch-project-title .main { font-size: 1.8rem !important; }
+    .arch-meta .label { font-size: 0.55rem !important; }
+    .arch-meta .value { font-size: 0.7rem !important; }
+  }
+/* --- REVEAL CORE LOGIC --- */
+.architectural-portfolio {
+  position: relative;
+  z-index: 10;
+  background-color: #FCFAF8;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+}
+</style>

@@ -1,0 +1,729 @@
+---
+import KoncepcioSingle from "@/layouts/KoncepcioSingle.astro";
+import { koncepciok } from "@/data/koncepciok";
+import Footer from "@/components/Footer.astro";
+
+const lang = "en"; // Definiáljuk a nyelvet
+const KONCEPCIO_SLUG = "olivia_terra";
+const koncepcio = koncepciok.find(k => k.slug === KONCEPCIO_SLUG)!;
+---
+
+<KoncepcioSingle
+  lang={lang}
+  title={koncepcio.seo.title[lang]}
+  description={koncepcio.seo.description[lang]}
+  seoImage={koncepcio.image}
+>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* SCOPED CSS - Minden class k1_ prefixszel */
+
+        /* GLOBAL RESET & ALAPOK */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+        }
+
+        .k1_landing-wrapper {
+            font-family: 'Montserrat', sans-serif;
+            color: #4A4238;
+            background-color: #F9F7F2;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .k1_landing-wrapper *, 
+        .k1_landing-wrapper *::before, 
+        .k1_landing-wrapper *::after {
+            box-sizing: inherit;
+        }
+
+        /* TYPOGRAPHY */
+        .k1_hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+            color: #3E3B36;
+            line-height: 1.1;
+        }
+
+        .k1_italic-accent {
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            color: #B08B76;
+        }
+
+        .k1_section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .k1_concept-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        .k1_concept-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #B08B76;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .k1_script-accent {
+            font-family: 'Allura', cursive;
+            font-size: 2rem;
+            color: #727D71;
+            display: block;
+            line-height: 1;
+        }
+
+        .k1_large-script {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .k1_text-body {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: #5C5248;
+        }
+
+        .k1_text-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .k1_text-center {
+            text-align: center;
+        }
+        
+        .k1_drop-cap::first-letter {
+            float: left;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            padding-top: 0.1rem;
+            color: #727D71;
+        }
+
+        .k1_hero-date {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: block;
+            color: #727D71;
+        }
+
+        /* LAYOUT UTILS */
+        .k1_container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .k1_section {
+            padding: 6rem 0;
+        }
+
+        /* HERO SECTION */
+        .k1_hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 4rem;
+            position: relative;
+            background: white;
+        }
+
+        .k1_hero-text-container {
+            z-index: 2;
+            margin-bottom: -3rem;
+            position: relative;
+        }
+
+        .k1_hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        .k1_hero-image-wrapper {
+            width: 100%;
+            max-width: 500px;
+            height: 60vh;
+            overflow: hidden;
+            z-index: 1;
+            border-top-left-radius: 150px;
+            border-top-right-radius: 150px;
+            margin-top: 2rem;
+        }
+
+        .k1_hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+            filter: sepia(0.1) contrast(0.9);
+        }
+
+        /* CONCEPT SECTION */
+        .k1_intro-section {
+            background-color: #fff;
+        }
+
+        .k1_concept-section {
+            position: relative;
+        }
+
+        .k1_flex-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .k1_vertical-line {
+            width: 1px;
+            height: 100px;
+            background-color: #B08B76;
+            margin: 0 auto;
+        }
+
+        /* PALETTE & TYPOGRAPHY SHARED STYLES */
+        .k1_palette-section, .k1_typography-section {
+            background-color: #F2EFE9;
+            padding: 5rem 0;
+        }
+        
+        .k1_typography-section {
+            background-color: #F9F7F2; 
+            border-top: 1px solid #EBE8E1;
+        }
+
+        .k1_palette-desc {
+            text-align: center;
+            font-family: 'Allura', cursive;
+            font-size: 1.5rem;
+            color: #5C5248;
+            margin-bottom: 3rem;
+            margin-top: -1.5rem;
+        }
+
+        .k1_grid-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4rem; 
+        }
+
+        .k1_item-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .k1_color-sphere {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
+        }
+
+        .k1_font-sphere {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #EBE8E1;
+            border: 1px solid #D8D0C5;
+            color: #4A4238;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 5px 15px -5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .k1_font-sphere:hover {
+            transform: scale(1.05);
+            border-color: #B08B76;
+        }
+
+        .k1_item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .k1_item-meta {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+        
+        /* PHILOSOPHY SECTION - ZIG ZAG LAYOUT */
+        .k1_philosophy-section {
+            background-color: #fff;
+            border-top: 1px solid #EBE8E1;
+            /* Extra padding to separate blocks nicely */
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        
+        .k1_content-block {
+            width: 100%;
+            margin-bottom: 6rem; /* Nagy térköz a két blokk között függőlegesen */
+            position: relative;
+        }
+
+        .k1_content-block:last-child {
+            margin-bottom: 0;
+        }
+        
+        .k1_text-spacer {
+            margin-bottom: 1.5rem;
+        }
+
+        /* CTA SECTION */
+        .k1_cta-section {
+            padding: 8rem 0;
+            text-align: center;
+            border-top: 1px solid #EBE8E1;
+        }
+
+        .k1_cta-text {
+            margin-bottom: 3rem;
+            /* CTA-nál középre zárt marad */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .k1_btn-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid #4A4238;
+            color: #4A4238;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .k1_btn-outline:hover {
+            background-color: #727D71;
+            color: #fff;
+            border-color: #4A4238;
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .k1_hero-title {
+                font-size: 5.5rem;
+            }
+
+            .k1_hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .k1_hero-image-wrapper {
+                max-width: 400px;
+                height: 65vh;
+            }
+
+            .k1_flex-row {
+                flex-direction: row;
+                justify-content: center;
+                text-align: left;
+            }
+
+            .k1_concept-text {
+                flex: 1;
+                text-align: right;
+                padding-right: 2rem;
+                border-right: 1px solid #D8D0C5;
+            }
+
+            .k1_vertical-line {
+                display: none; 
+            }
+            
+            .k1_intro-section .k1_text-body {
+                max-width: 650px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            /* --- ZIG-ZAG LAYOUT DESKTOP --- */
+            
+            /* A blokkok szélessége korlátozott, hogy látszódjon az eltolás */
+            .k1_content-block {
+                max-width: 55%; 
+            }
+
+            /* BALRA RENDEZETT BLOKK (Alapértelmezett) */
+            .k1_left-aligned {
+                margin-right: auto;
+                margin-left: 0;
+                padding-right: 2rem;
+            }
+
+            /* JOBBRA RENDEZETT BLOKK */
+            .k1_right-aligned {
+                margin-left: auto; /* Ez tolja jobbra a dobozt */
+                margin-right: 0;
+                padding-left: 2rem;
+            }
+            
+            /* A jobbra rendezett blokk címeit is jobbra igazítjuk a design kedvéért */
+            .k1_right-aligned .k1_concept-title,
+            .k1_right-aligned .k1_concept-subtitle {
+                text-align: right;
+            }
+        }
+        
+      /* GALLERY / EDITORIAL GRID STYLES */
+      .k1_gallery-group {
+        margin-bottom: 5rem;
+      }
+    
+      .k1_margin-top {
+        margin-top: 8rem;
+      }
+    
+      .k1_gallery-label {
+        display: block;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: #B08B76;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+    
+      .k1_editorial-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+    
+      .k1_img-container {
+        overflow: hidden;
+        background-color: #EBE8E1;
+        line-height: 0;
+      }
+    
+      .k1_gallery-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    
+      .k1_grid-item:hover .k1_gallery-img {
+        transform: scale(1.03);
+      }
+    
+      .k1_gallery-caption {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 1rem;
+        margin-top: 1rem;
+        color: #5C5248;
+        border-bottom: 1px solid #EBE8E1;
+        display: inline-block;
+        padding-bottom: 0.3rem;
+      }
+    
+      @media (min-width: 768px) {
+        .k1_editorial-grid {
+          grid-template-columns: repeat(12, 1fr);
+          gap: 3rem;
+        }
+    
+        .k1_item-large {
+          grid-column: span 8;
+        }
+    
+        .k1_item-small {
+          grid-column: span 4;
+        }
+    
+        .k1_item-small:nth-child(2) {
+          margin-top: 5rem;
+        }
+    
+        .k1_reverse .k1_item-large {
+            grid-column: 5 / span 8;
+            order: 2;
+        }
+    
+        .k1_reverse .k1_item-small {
+            grid-column: 1 / span 4;
+            order: 1;
+            margin-top: 10rem;
+        }
+    
+        .k1_gallery-label {
+          text-align: left;
+        }
+      }
+
+      .k1_footer-logo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2.5rem;
+      }
+    
+      .k1_footer-logo {
+        max-width: 120px;
+        height: auto;
+        opacity: 0.85;
+      }
+  
+    </style>
+</head>
+<body>
+  <header class="k1_hero">
+    <div class="k1_hero-text-container">
+      <span class="k1_hero-date">Spring - Summer</span>
+      <h1 class="k1_hero-title">Olive <span class="k1_italic-accent">&</span> Terra</h1>
+      <p class="k1_hero-subtitle">Embraced by timeless naturalness</p>
+    </div>
+    <br/><br/>
+    <div class="k1_hero-image-wrapper">
+      <img src="/koncepcio/olivia_terra/cover.png" alt="Fine art esküvői dekoráció részlet" class="k1_hero-img" />
+    </div>
+  </header>
+
+  <section class="k1_section k1_intro-section">
+    <div class="k1_container">
+      <h2 class="k1_section-title">The Colors of the Earth</h2>
+      <p class="k1_text-body k1_text-center">
+        A wedding is more than just an event; it is a celebration of quiet togetherness. The Olive & Terra concept brings the gentle touch of nature to your special day. There are no harsh contrasts—only the warmth of the earth and the whisper of leaves.
+      </p>
+    </div>
+  </section>
+
+  <section class="k1_section k1_concept-section">
+    <div class="k1_container k1_flex-row">
+      <div class="k1_concept-text">
+        <span class="k1_script-accent">Philosophy</span>
+        <h3 class="k1_concept-title" style="font-size: 2rem;">Organic Elegance</h3>
+        <p class="k1_text-body">
+          The foundation of this style lies in raw, honest materials and sophisticated textures. It is the meeting of hand-pressed paper, matte ceramics, and linen with dried botanicals. This world does not strive to be more than it is: pure, noble, and understatedly extravagant.
+        </p>
+      </div>
+      <div class="k1_vertical-line"></div>
+    </div>
+  </section>
+
+  <section class="k1_section k1_palette-section">
+    <div class="k1_container">
+      <h2 class="k1_section-title">Palette</h2>
+      <p class="k1_palette-desc">Harmony inspired by nature</p>
+      
+      <div class="k1_grid-container">
+        <div class="k1_item-card">
+          <div class="k1_color-sphere" style="background-color: #727D71;"></div>
+          <span class="k1_item-name">Muted Olive</span>
+          <span class="k1_item-meta">#727D71</span>
+        </div>
+        <div class="k1_item-card">
+          <div class="k1_color-sphere" style="background-color: #B08B76;"></div>
+          <span class="k1_item-name">Soft Terracotta</span>
+          <span class="k1_item-meta">#B08B76</span>
+        </div>
+        <div class="k1_item-card">
+          <div class="k1_color-sphere" style="background-color: #5C5248;"></div>
+          <span class="k1_item-name">Deep Earth</span>
+          <span class="k1_item-meta">#5C5248</span>
+        </div>
+        <div class="k1_item-card">
+          <div class="k1_color-sphere" style="background-color: #EBE8E1; border: 1px solid #dcdcdc;"></div>
+          <span class="k1_item-name">Sand / Linen</span>
+          <span class="k1_item-meta">#EBE8E1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k1_section k1_typography-section">
+    <div class="k1_container">
+      <h2 class="k1_section-title">Tipography</h2>
+      
+      <div class="k1_grid-container">
+        <div class="k1_item-card">
+          <div class="k1_font-sphere" style="font-family: 'Cormorant Garamond', serif; font-weight: 400;">ES</div>
+          <span class="k1_item-name">Cormorant Garamond</span>
+          <span class="k1_item-meta">Headings</span>
+        </div>
+        <div class="k1_item-card">
+          <div class="k1_font-sphere" style="font-family: 'Montserrat', sans-serif; font-weight: 300;">ES</div>
+          <span class="k1_item-name">Montserrat</span>
+          <span class="k1_item-meta">Body Text</span>
+        </div>
+        <div class="k1_item-card">
+          <div class="k1_font-sphere" style="font-family: 'Allura', cursive; font-size: 2.2rem; font-weight: 400;">ES</div>
+          <span class="k1_item-name">Allura</span>
+          <span class="k1_item-meta">Decorative</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k1_section k1_gallery-section">
+    <div class="k1_container">
+      <h2 class="k1_section-title">Stationery & Details</h2>
+      <p class="k1_palette-desc">A harmony of invitations, menus, and table settings.</p>
+
+      <div class="k1_gallery-group">
+        <span class="k1_gallery-label">Paper Pairings</span>
+        <div class="k1_editorial-grid">
+          <div class="k1_grid-item k1_item-large">
+            <div class="k1_img-container">
+              <img src="/koncepcio/olivia_terra/meritett_papir.png" alt="Meghívó szett" class="k1_gallery-img">
+            </div>
+            <p class="k1_gallery-caption">Pressed paper</p>
+          </div>
+          
+          <div class="k1_grid-item k1_item-small">
+            <div class="k1_img-container">
+              <img src="/koncepcio/olivia_terra/ultetokartya.png" alt="Névkártya részlet" class="k1_gallery-img">
+            </div>
+            <p class="k1_gallery-caption">Place cards</p>
+          </div>
+
+          <div class="k1_grid-item k1_item-small">
+            <div class="k1_img-container">
+              <img src="/koncepcio/olivia_terra/boritek.png" alt="Viaszpecsét" class="k1_gallery-img">
+            </div>
+            <p class="k1_gallery-caption">Envelope & Wax Seal</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="k1_container" style="margin-top: 4rem; text-align: center;">
+            <h3 class="k1_concept-title" style="font-size: 2rem;">The Aesthetics of Table Numbers</h3>
+            <p class="k1_text-body">
+              Each table number is a unique piece, where the warmth of <strong>Soft Terracotta</strong> meets the elegance of <strong>Cormorant Garamond</strong>. These numbers are not merely markers, but an integral part of the tablescape.
+          </p>
+      </div>
+
+      <div class="k1_gallery-group k1_margin-top">
+        <span class="k1_gallery-label">Table Details</span>
+        <div class="k1_editorial-grid k1_reverse">
+          <div class="k1_grid-item k1_item-large">
+            <div class="k1_img-container">
+              <img src="/koncepcio/olivia_terra/menulap.png" alt="Menülap" class="k1_gallery-img">
+            </div>
+            <p class="k1_gallery-caption">Menu cards</p>
+          </div>
+          <div class="k1_grid-item k1_item-small">
+            <div class="k1_img-container">
+                <img src="/koncepcio/olivia_terra/asztalszam.png" alt="Asztalszám" class="k1_gallery-img">
+            </div>
+            <p class="k1_gallery-caption">Table numbers</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="k1_section k1_philosophy-section">
+      <div class="k1_container">
+          
+          <div class="k1_content-block k1_left-aligned">
+              <h3 class="k1_concept-title">Core Concept</h3>
+              <span class="k1_concept-subtitle">Olive & Terra – Harmony of the Senses</span>
+              
+              <div class="k1_text-body k1_text-justify">
+                  <p class="k1_drop-cap k1_text-spacer">
+                    The "Olive & Terra" concept is more than just a wedding theme; it is a deeply rooted yet modern approach that creates a perfect symphony of nature, timeless elegance, and intimate, honest emotions. Our goal is to craft a visual and atmospheric experience that transcends fleeting trends, ensuring a truly memorable and heartfelt celebration.
+                  </p>
+                  <p>
+                    The two pillars of the palette – olive green and terracotta – evoke the vibrant energy and serene beauty of the Mediterranean landscape. Olive symbolizes peace, fertility, and longevity, while its delicate, matte shades radiate refined elegance. Terracotta infuses the design with the warmth of the earth, passion, and a sense of home, through its rustic yet modern aesthetic. These shades are complemented by the fine textures of off-white, sand, and deeper earth tones, which together create a harmonious, calm, yet vibrant overall impression.
+                  </p>
+              </div>
+          </div>
+
+          <div class="k1_content-block k1_right-aligned">
+              <h3 class="k1_concept-title">Inspiration and Emotional Origin</h3>
+              <span class="k1_concept-subtitle">The meeting of nature and soul</span>
+
+              <div class="k1_text-body k1_text-justify">
+                  <p class="k1_text-spacer">
+                    The "Olive & Terra" concept was inspired by the desire for slow living, authentic moments, and natural beauty. We imagined a wedding where every detail tells a story: the tactile feel of hand-pressed paper, the scent of olive groves, and the warm glow of the sunset on terracotta tiles. It is designed for couples who appreciate the richness found in simplicity, sustainability, and timeless elegance.
+                  </p>
+                  <p class="k1_text-spacer">
+                    Our emotional starting point is <strong>deep, rooted love</strong>—one that grows nourished by the earth and only strengthens with the passage of time. The concept is intended to convey the feeling of celebrating in a Mediterranean villa, where family traditions and new beginnings intertwine. Warmth, intimacy, and the power of nature embrace every guest as the lovers' story unfolds.
+                  </p>
+                  <p>
+                    This concept is an invitation to slow down, breathe, and celebrate life's most beautiful moments in an environment that resonates with the power of nature and the depth of human emotion.
+                  </p>
+              </div>
+          </div>
+
+      </div>
+  </section>
+
+ <footer class="k1_cta-section">
+    <div class="k1_container">
+      <div class="k1_footer-logo-wrapper">
+        <img src="/logo.webp" alt="Olíva & Terra logó" class="k1_footer-logo" />
+      </div>
+
+      <p class="k1_script-accent k1_large-script">I would be delighted</p>
+      <p class="k1_text-body k1_cta-text">
+        If you feel this quiet elegance reflects your story, I would be delighted to help you create your visual world.
+      </p>
+      <a href={`/${lang}/kapcsolat`} class="k1_btn-outline">Book a Consultation</a>
+    </div>
+  </footer>
+  <Footer lang={lang}/>
+</KoncepcioSingle>

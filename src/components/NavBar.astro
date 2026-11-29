@@ -1,0 +1,292 @@
+---
+const { pathname } = Astro.url;
+const lang = pathname.startsWith('/en') ? 'en' : 'hu';
+
+const content = {
+  hu: {
+    home: "FŐOLDAL",
+    concept: "ALKOTÓMŰHELY",
+    business: "PORTFOLIO",
+    digital: "SZOLGÁLTATÁSOK",
+    contact: "KAPCSOLAT"
+  },
+  en: {
+    home: "HOME",
+    concept: "ATELIER",
+    business: "PORTFOLIO",
+    digital: "SERVICES",
+    contact: "CONTACT"
+  }
+};
+
+const t = content[lang];
+
+// A linkek listája, ami a fenti 't' objektumot használja
+const menuItems = [
+  { href: `/${lang}/`, label: t.home },
+  { href: `/${lang}/koncepcio`, label: t.concept },
+  { href: `/${lang}/portfolio`, label: t.business },
+  { href: `/${lang}/szolgaltatasok`, label: t.digital },
+  { href: `/${lang}/kapcsolat`, label: t.contact },
+];
+---
+<style>
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --text-dark: #2C2926;
+    --accent-taupe: #8C7E6E;
+    --line-subtle: rgba(44, 41, 38, 0.08);
+  }
+
+  /* ===== FLOATING SPHERE TRIGGER (Architecture Fine Art style) ===== */
+  .lg-menu-trigger {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 100;
+
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,1), rgba(255,255,255,0.7));
+    backdrop-filter: blur(15px) saturate(140%);
+    -webkit-backdrop-filter: blur(15px) saturate(140%);
+    
+    box-shadow: 
+      0 12px 35px rgba(0,0,0,0.06),
+      inset 0 2px 4px rgba(255,255,255,0.8);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform;
+  }
+
+  /* Egyedi vékony vonalas ikon az építészeti hatásért */
+  .lg-menu-trigger .dot-line {
+    width: 18px;
+    height: 1px;
+    background: var(--text-dark);
+    opacity: 0.6;
+    transition: width 0.3s ease;
+  }
+  
+  .lg-menu-trigger .dot {
+    width: 3px;
+    height: 3px;
+    background: var(--accent-taupe);
+    border-radius: 50%;
+  }
+
+  .lg-menu-trigger:hover {
+    transform: scale(1.08) rotate(5deg);
+    border-color: var(--accent-taupe);
+  }
+  
+  .lg-menu-trigger:hover .dot-line {
+    width: 24px;
+    opacity: 1;
+  }
+
+  /* ===== OVERLAY ===== */
+  .lg-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(252, 250, 248, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s;
+  }
+
+  .lg-menu-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ===== MODAL GLASS CARD (Architecture proportions) ===== */
+  .lg-menu-modal {
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 0; /* Építészeti szögletesség finomítva */
+    padding: 6rem 4rem;
+    /* Szélesebb modal, hogy kiférjenek a feliratok */
+    width: auto;
+    min-width: 450px;
+    max-width: 90vw;
+    text-align: center;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.08);
+    position: relative;
+    
+    transform: translateY(40px);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .lg-menu-overlay.is-open .lg-menu-modal {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Díszítő vonalak az sarkokban */
+  .lg-menu-modal::before, .lg-menu-modal::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--accent-taupe);
+    opacity: 0.3;
+  }
+  .lg-menu-modal::before { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+  .lg-menu-modal::after { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+  /* ===== NAV LINKS ===== */
+  .lg-menu-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+  }
+
+  .lg-menu-nav li {
+    position: relative;
+  }
+
+  .lg-menu-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-weight: 300;
+    transition: all 0.4s ease;
+    display: inline-block;
+    /* KÖTELEZŐ EGY SOR */
+    white-space: nowrap; 
+  }
+
+  .lg-menu-nav a:hover {
+    color: var(--accent-taupe);
+    letter-spacing: 0.45em;
+    transform: translateX(5px);
+  }
+
+  /* CLOSE BUTTON */
+  .lg-menu-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: none;
+    border: 1px solid var(--line-subtle);
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .lg-menu-close:hover {
+    background: var(--text-dark);
+    border-color: var(--text-dark);
+  }
+
+  .lg-menu-close:hover i {
+    color: #fff;
+    transform: rotate(90deg);
+  }
+
+  .lg-menu-close i {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    transition: all 0.4s ease;
+  }
+
+  /* MOBIL FINOMÍTÁS */
+  @media (max-width: 600px) {
+    .lg-menu-modal {
+      min-width: 85vw;
+      padding: 5rem 2rem;
+    }
+    .lg-menu-nav a {
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+    }
+  }
+</style>
+<link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+<button class="lg-menu-trigger" aria-label="Open menu">
+  <div class="dot"></div>
+  <div class="dot-line"></div>
+  <div class="dot"></div>
+</button>
+
+<div class="lg-menu-overlay" data-menu>
+  <div class="lg-menu-modal">
+    <button class="lg-menu-close" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <nav class="lg-menu-nav">
+      <ul>
+    {menuItems.map((item) => (
+      <li>
+        <a href={item.href}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('.lg-menu-trigger');
+  const overlay = document.querySelector<HTMLDivElement>('[data-menu]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('.lg-menu-close');
+
+  if (trigger && overlay && closeBtn) {
+    const toggleMenu = (isOpen: boolean) => {
+      overlay.classList.toggle('is-open', isOpen);
+      // Modern rögzítés: megakadályozza a görgetést a háttérben
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    };
+
+    trigger.addEventListener('click', () => toggleMenu(true));
+    closeBtn.addEventListener('click', () => toggleMenu(false));
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) toggleMenu(false);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMenu(false);
+    });
+  }
+</script>
+

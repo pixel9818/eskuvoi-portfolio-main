@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/Hero.astro";
+import Philosophy from "@/components/Philosophy.astro";
+import FloatingPanel from "@/components/FloatingPanel.astro";
+import Footer from "@/components/Footer.astro";
+import { getCopy } from "@/i18n";
+
+const lang = "hu";
+const copy = getCopy(lang);
+---
+
+<BaseLayout lang={lang} page="fooldal">
+  <Hero copy={copy} lang={lang}/>
+  <Philosophy copy={copy} />
+  <FloatingPanel copy={copy} lang={lang} />
+  <Footer copy={copy} />
+</BaseLayout>

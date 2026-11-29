@@ -1,0 +1,2732 @@
+---
+import KoncepcioSingle from "@/layouts/KoncepcioSingle.astro";
+import { koncepciok } from "@/data/koncepciok";
+import Footer from "@/components/Footer.astro";
+
+const lang = "en"; // Definiáljuk a nyelvet
+const KONCEPCIO_SLUG = "furtos";
+const koncepcio = koncepciok.find(k => k.slug === KONCEPCIO_SLUG)!;
+---
+
+<KoncepcioSingle
+  lang={lang}
+  title={koncepcio.seo.title[lang]}
+  description={koncepcio.seo.description[lang]}
+  seoImage={koncepcio.image}
+>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400&family=Beth+Ellen&display=swap" rel="stylesheet">
+<style>
+    /* 1. Globális alapbeállítások és változók */
+    :root {
+        --sci-cherry-deep: #3A090D;
+        --sci-accent-red: #8B1A24;
+        --sci-gold-muted: #B59E7A;
+        --sci-paper: #FDFCFB;
+        --sci-graphite: #1A1A1A;
+        --sci-text-gray: #333333;
+        --sci-white: #FFFFFF;
+        
+        /* Tipográfiai léptékek */
+        --font-main: 'Inter', sans-serif;
+        --font-serif: 'Playfair Display', serif;
+        --font-accent: 'Beth Ellen', cursive;
+    }
+
+    /* 2. Reset és reszponzív alapok */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        font-size: 16px; /* Alap méret a rem számításokhoz */
+    }
+
+    body {
+        background-color: var(--sci-paper);
+        color: var(--sci-graphite);
+        font-family: var(--font-main);
+        line-height: 1.6;
+        overflow-x: hidden; /* Megakadályozza a lebegő elemek miatti vízszintes görgetést */
+    }
+
+    /* 3. Globális tipográfiai finomítások */
+    h1, h2, h3 {
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    p {
+        font-weight: 300;
+    }
+
+    img {
+        max-width: 100%;
+        display: block;
+    }
+
+    /* 4. Közös Editorial dekorációs elemek */
+    
+    /* Finom átmenet a szekciók között */
+    section {
+        position: relative;
+        width: 100%;
+    }
+
+    /* Reszponzív konténer segédosztály */
+    .sci_container-fluid {
+        width: 100%;
+        padding-left: clamp(1.5rem, 5vw, 5rem);
+        padding-right: clamp(1.5rem, 5vw, 5rem);
+    }
+
+    /* 5. Speciális kivonatok a konzisztencia érdekében */
+    ::selection {
+        background-color: var(--sci-cherry-deep);
+        color: var(--sci-paper);
+    }
+
+    /* Görgetősáv egyéni stílusa (Editorial vibe) */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--sci-paper);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--sci-gold-muted);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--sci-cherry-deep);
+    }
+
+    /* 6. Animációs alapok (ha később szükséged lesz rájuk) */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+        animation: fadeIn 1.2s ease forwards;
+    }
+
+    /* Mobil optimalizáció globálisan */
+    @media (max-width: 768px) {
+        html {
+            font-size: 14px;
+        }
+    }
+</style>
+<section class="sci_intro-wrapper">
+    <div class="sci_background-container">
+        <img src="/koncepcio/furtos/1.svg" alt="" class="sci_flower-svg sci_svg-1">
+        <img src="/koncepcio/furtos/2.svg" alt="" class="sci_flower-svg sci_svg-2">
+    </div>
+
+    <div class="sci_intro-content-layer">
+        <header class="sci_intro-header">
+            <span>Újfehértó 47.8031° N / 21.6802° E</span>
+            <span>2026</span>
+        </header>
+
+        <div class="sci_main-content">
+            <div class="sci_title-block">
+                <h1 class="sci_intro-title">Újfehértó <span class="sci_outline">Fürtös Sour Cherry</span></h1>
+                <span class="sci_gesture">a single cluster</span>
+            </div>
+        </div>
+
+        <footer class="sci_intro-footer">
+            <p class="sci_description">
+                An editorial wedding concept inspired by the profound depth, vibrant acidity, and quietly rich elegance of the Újfehértó Fürtös Sour Cherry, deeply rooted in the Hungarian landscape.
+            </p>
+            <div class="sci_meta-side">
+                ROOTED IN TRADITION<br>
+                WITH A CONTEMPORARY VIBE
+            </div>
+        </footer>
+    </div>
+</section>
+
+
+<style>
+    /* Konténer szintű változók és alapbeállítások */
+    .sci_intro-wrapper {
+        --sci-cherry-deep: #3A090D;
+        --sci-graphite: #1A1A1A;
+        --sci-paper: #FDFCFB;
+        --sci-accent-red: #8B1A24;
+        
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--sci-paper);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Inter', sans-serif;
+        box-sizing: border-box;
+    }
+
+    /* Háttér elemek elszigetelése */
+    .sci_background-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .sci_flower-svg {
+        position: absolute;
+        width: 60vw;
+        height: auto;
+        opacity: 0.15;
+        filter: grayscale(0.2) contrast(1.1);
+    }
+
+    .sci_svg-1 {
+        top: -10%;
+        right: -5%;
+        transform: rotate(15deg);
+        animation: sci_drift_v2 30s ease-in-out infinite alternate;
+    }
+
+    .sci_svg-2 {
+        bottom: -5%;
+        left: -10%;
+        width: 40vw;
+        transform: rotate(-20deg) scaleX(-1);
+        animation: sci_drift_v2 35s ease-in-out infinite alternate-reverse;
+        opacity: 0.08;
+    }
+
+    @keyframes sci_drift_v2 {
+        0% { transform: translate(0, 0) rotate(15deg); }
+        100% { transform: translate(-40px, 25px) rotate(17deg); }
+    }
+
+    /* Tartalmi réteg */
+    .sci_intro-content-layer {
+        position: relative;
+        z-index: 10;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(2rem, 8vw, 5rem);
+    }
+
+    .sci_intro-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--sci-accent-red);
+        font-weight: 700;
+    }
+
+    .sci_main-content {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+    }
+
+    .sci_title-block {
+        max-width: 1200px;
+        width: 100%;
+    }
+
+    .sci_intro-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.8rem, 10vw, 8.5rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        color: var(--sci-cherry-deep);
+        margin: 0;
+    }
+
+    .sci_outline {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--sci-cherry-deep);
+        margin-left: clamp(0rem, 5vw, 2rem);
+    }
+
+    .sci_gesture {
+        font-family: 'Beth Ellen', cursive;
+        font-size: clamp(0.8rem, 2vw, 1.2rem);
+        color: var(--sci-graphite);
+        opacity: 0.6;
+        margin-left: clamp(0rem, 10vw, 4rem);
+        position: relative;
+        top: -0.5rem;
+        display: inline-block;
+    }
+
+    .sci_intro-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-top: 1px solid rgba(0,0,0,0.08);
+        padding-top: 2rem;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .sci_description {
+        font-size: 1rem;
+        line-height: 1.8;
+        font-weight: 300;
+        max-width: 400px;
+        margin: 0;
+        color: var(--sci-graphite);
+    }
+
+    .sci_meta-side {
+        text-align: right;
+        font-size: 0.8rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        color: var(--sci-graphite);
+    }
+
+    /* Mobil nézet */
+    @media (max-width: 768px) {
+        .sci_intro-content-layer { padding: 3rem 1.5rem; }
+        .sci_intro-footer { flex-direction: column; align-items: flex-start; }
+        .sci_meta-side { text-align: left; }
+        .sci_outline { margin-left: 0; }
+        .sci_gesture { margin-left: 0; margin-top: 1rem; }
+        .sci_flower-svg { width: 100vw; }
+    }
+</style>
+
+<section class="sh_history-section">
+    <div class="sh_history-container">
+        <div class="sh_text-content">
+            <header class="sh_section-label">
+                <span class="sh_label-line"></span>
+                <span class="sh_label-text">Past & Origin</span>
+            </header>
+
+            <h2 class="sh_history-title">
+                Where the land <br>
+                <span class="sh_italic">remembers</span>
+            </h2>
+
+            <div class="sh_history-body">
+                <p class="sh_lead">
+                    Újfehértó is more than a location; it is a living heritage where sandy soil and sunlight converge to give birth to one of the world’s most noble fruits.
+                </p>
+                <div class="sh_divider"></div>
+                <p class="sh_main-text">
+                    The Újfehértó Fürtös Sour Cherry is the imprint of an era: a product of post-war rationality, systematization, and the pursuit of productivity. A variety shaped not by romance, but by necessity and deliberate agricultural thinking—yet one that carries a deep, distinctive elegance. This editorial concept translates the beauty born of functional origins into the language of contemporary wedding design.
+                </p>
+                <div class="sh_quote-box">
+                    <p class="sh_quote">“The perfect balance of acidity and sweetness—much like a well-lived marriage.”</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sh_image-composition">
+            <div class="sh_main-frame">
+                <div class="sh_image-placeholder">
+                    <img src="/koncepcio/furtos/furtos.png" alt="Újfehértó Fürtös Sour Cherry" style="width: 100%; height: auto; display: block;">
+                    <span class="sh_year-stamp">EST. 1970</span>
+                </div>
+            </div>
+            <div class="sh_floating-card">
+                <h3 class="sh_card-title">The Character</h3>
+                <ul class="sh_trait-list">
+                    <li>Deep ruby hue</li>
+                    <li>Silky texture</li>
+                    <li>Wildflower notes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .sh_history-section {
+        --sh-deep-cherry: #3A090D;
+        --sh-soft-cream: #FDFCFB;
+        --sh-gold-muted: #B59E7A;
+        --sh-text-gray: #333333;
+        
+        background-color: var(--sh-soft-cream);
+        padding: clamp(60px, 10vw, 120px) 5%;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .sh_history-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: clamp(40px, 8vw, 100px);
+        align-items: center;
+    }
+
+    /* Bal oldal - Szöveg */
+    .sh_section-label {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .sh_label-line {
+        width: 40px;
+        height: 1px;
+        background-color: var(--sh-deep-cherry);
+    }
+
+    .sh_label-text {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--sh-deep-cherry);
+    }
+
+    .sh_history-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 6vw, 4.5rem);
+        color: var(--sh-deep-cherry);
+        line-height: 1.1;
+        margin-bottom: clamp(25px, 5vw, 45px);
+    }
+
+    .sh_italic {
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .sh_history-body {
+        max-width: 550px;
+    }
+
+    .sh_lead {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        line-height: 1.6;
+        color: var(--sh-text-gray);
+        margin-bottom: 25px;
+        font-weight: 400;
+    }
+
+    .sh_divider {
+        width: 60px;
+        height: 1px;
+        background-color: rgba(58, 9, 13, 0.2);
+        margin-bottom: 25px;
+    }
+
+    .sh_main-text {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: rgba(0,0,0,0.7);
+        margin-bottom: 35px;
+        font-weight: 300;
+    }
+
+    .sh_quote-box {
+        border-left: 2px solid var(--sh-gold-muted);
+        padding-left: clamp(15px, 3vw, 25px);
+        margin-top: 30px;
+    }
+
+    .sh_quote {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        color: var(--sh-deep-cherry);
+        margin: 0;
+    }
+
+    /* Jobb oldal - Kép */
+    .sh_image-composition {
+        position: relative;
+        padding-right: 20px;
+        padding-bottom: 40px; /* Hely a lebegő kártyának mobilon */
+    }
+
+    .sh_main-frame {
+        width: 100%;
+        aspect-ratio: 4/5;
+        position: relative;
+        /* Kisebb árnyék mobilon */
+        box-shadow: 15px 15px 0px -2px rgba(58, 9, 13, 0.05);
+    }
+
+    .sh_image-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1528821128474-27f9e7825701?auto=format&fit=crop&q=80&w=800');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .sh_year-stamp {
+        position: absolute;
+        top: 20px;
+        left: -10px;
+        background: var(--sh-deep-cherry);
+        color: white;
+        padding: 8px 15px;
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        transform: rotate(-90deg) translateX(-100%);
+        transform-origin: left top;
+        z-index: 2;
+    }
+
+    .sh_floating-card {
+        position: absolute;
+        bottom: 0;
+        right: -10px;
+        background: white;
+        padding: clamp(20px, 5vw, 40px);
+        width: clamp(180px, 40vw, 260px);
+        box-shadow: 10px 10px 30px rgba(0,0,0,0.08);
+        z-index: 3;
+    }
+
+    .sh_card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+        margin-bottom: clamp(10px, 3vw, 20px);
+        color: var(--sh-deep-cherry);
+    }
+
+    .sh_trait-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sh_trait-list li {
+        font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+        margin-bottom: 10px;
+        color: var(--sh-text-gray);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .sh_trait-list li::before {
+        content: '';
+        width: 4px;
+        height: 4px;
+        background: var(--sh-gold-muted);
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    /* Reszponzív töréspontok */
+    @media (max-width: 1024px) {
+        .sh_history-container {
+            grid-template-columns: 1fr;
+            max-width: 700px;
+        }
+        
+        .sh_image-composition {
+            margin-top: 40px;
+            padding-right: 30px;
+        }
+
+        .sh_main-frame {
+            box-shadow: 20px 20px 0px -5px rgba(58, 9, 13, 0.05);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .sh_history-section {
+            padding: 50px 20px;
+        }
+
+        .sh_image-composition {
+            padding-right: 15px;
+        }
+
+        .sh_floating-card {
+            padding: 20px;
+            right: -5px;
+            bottom: -10px;
+        }
+
+        .sh_year-stamp {
+            left: -5px;
+            padding: 6px 12px;
+        }
+    }
+</style>
+
+<section class="sci_ritual-section">
+    <div class="sci_ritual-container">
+        
+        <div class="sci_ritual-visual">
+            <div class="sci_glass-frame">
+                <div class="sci_overlay-text">The Purity of Crystal</div>
+                <img src="/koncepcio/furtos/palinka.png" alt="Újfehértó Cluster Sour Cherry" style="width: 100%; height: auto; display: block;">
+            </div>
+            <div class="sci_botanical-accent">
+                <span class="sci_accent-year">2026</span>
+            </div>
+        </div>
+
+        <div class="sci_ritual-content">
+            <header class="sci_ritual-header">
+                <span class="sci_category">The Wedding Ritual</span>
+                <h2 class="sci_ritual-title">
+                    The Elegance <br>
+                    <span class="sci_serif-italic">of the Welcome</span>
+                </h2>
+            </header>
+
+            <div class="sci_ritual-description">
+                <p class="sci_p-lead">
+                    Pálinka distilled from the Újfehértó Fürtös Sour Cherry is more than a drink—it is the symbol of the first shared toast, a gesture that bridges past and present.
+                </p>
+                
+                <div class="sci_features-grid">
+                    <div class="sci_feature-item">
+                        <h3>Welcome</h3>
+                        <p>
+                            In the moment of receiving guests, pálinka becomes the most ancient expression of respect and hospitality, opening the celebration with quiet intention.
+                        </p>
+                    </div>
+                    <div class="sci_feature-item">
+                        <h3>Character</h3>
+                        <p>
+                            The fürtös sour cherry’s intense almond and marzipan notes harmonize effortlessly with contemporary wedding menus.
+                        </p>
+                    </div>
+                </div>
+
+                <blockquote class="sci_ritual-quote">
+                    “A sip of home, a moment in honor of a shared future.”
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .sci_ritual-section {
+        --sci-cherry: #3A090D;
+        --sci-gold: #B59E7A;
+        --sci-cream: #FDFCFB;
+        --sci-text: #2D2D2D;
+        
+        background-color: #ffffff;
+        padding: clamp(60px, 10vw, 120px) 5%;
+        position: relative;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+
+    .sci_ritual-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: clamp(40px, 8vw, 100px);
+    }
+
+    /* Vizuális elemek */
+    .sci_ritual-visual {
+        flex: 1;
+        position: relative;
+        width: 100%;
+    }
+
+    .sci_glass-frame {
+        width: 100%;
+        height: clamp(400px, 60vh, 600px);
+        background: linear-gradient(rgba(58, 9, 13, 0.1), rgba(58, 9, 13, 0.05)), 
+                    url('https://images.unsplash.com/photo-1568235082121-689e40409071?auto=format&fit=crop&q=80&w=800');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        /* Dinamikus vágás, ami mobilon kevésbé agresszív */
+        clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+    }
+
+    .sci_overlay-text {
+        position: absolute;
+        bottom: 20px;
+        left: -10px;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: var(--sci-cherry);
+        opacity: 0.1;
+        transform: rotate(-90deg);
+        transform-origin: left bottom;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .sci_botanical-accent {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: clamp(100px, 15vw, 150px);
+        height: clamp(100px, 15vw, 150px);
+        border: 1px solid var(--sci-gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: white;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .sci_accent-year {
+        font-size: clamp(0.6rem, 1vw, 0.8rem);
+        letter-spacing: 0.4em;
+        color: var(--sci-gold);
+        font-weight: 700;
+    }
+
+    /* Szöveges tartalom */
+    .sci_ritual-content {
+        flex: 1.2;
+    }
+
+    .sci_category {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--sci-gold);
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .sci_ritual-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        color: var(--sci-cherry);
+        line-height: 1.1;
+        margin-bottom: clamp(20px, 5vw, 40px);
+    }
+
+    .sci_serif-italic {
+        font-style: italic;
+        font-weight: 400;
+        display: inline-block;
+    }
+
+    .sci_p-lead {
+        font-size: clamp(1rem, 1.5vw, 1.15rem);
+        line-height: 1.7;
+        color: var(--sci-text);
+        margin-bottom: clamp(25px, 5vw, 40px);
+    }
+
+    .sci_features-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(20px, 4vw, 40px);
+        margin-bottom: clamp(30px, 6vw, 50px);
+    }
+
+    .sci_feature-item h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: var(--sci-cherry);
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(181, 158, 122, 0.4);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .sci_feature-item p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: rgba(0,0,0,0.6);
+        margin: 0;
+    }
+
+    .sci_ritual-quote {
+        border-left: 2px solid var(--sci-cherry);
+        padding: 5px 0 5px 20px;
+        font-family: 'Beth Ellen', cursive;
+        font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+        line-height: 1.8;
+        color: var(--sci-text);
+        margin: 0;
+    }
+
+    /* Reszponzív töréspontok */
+    @media (max-width: 992px) {
+        .sci_ritual-container {
+            flex-direction: column;
+            gap: 50px;
+        }
+        
+        .sci_ritual-visual {
+            order: 2; /* Mobilon a kép kerül alulra, hogy a szöveg legyen elöl */
+        }
+
+        .sci_ritual-content {
+            order: 1;
+            text-align: center;
+        }
+
+        .sci_ritual-quote {
+            text-align: left;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .sci_feature-item h3 {
+            display: block;
+            border-bottom: none;
+        }
+        
+        .sci_feature-item h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--sci-gold);
+            margin: 10px auto;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .sci_features-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        
+        .sci_glass-frame {
+            height: 350px;
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+
+        .sci_botanical-accent {
+            top: -10px;
+            right: 0;
+        }
+    }
+</style>
+
+<section class="sci_sphere-section">
+    <div class="sci_sphere-container">
+        
+        <div class="sci_sphere-content">
+            <header class="sci_sphere-header">
+                <span class="sci_tagline">The Chromatic Essence</span>
+                <h2 class="sci_sphere-title">
+                    Aesthetics <br>
+                    <span class="sci_and-text">&</span> <span class="sci_accent-serif">Color Palette</span>
+                </h2>
+                <p class="sci_sphere-lead">
+                    This palette is not decoration, but rhythm. The deep tones of sour cherry, the warm light of the soil, and pristine surfaces come together to form a slow, balanced visual language—one where colors do not dominate, but quietly accompany.
+                </p>
+            </header>
+        </div>
+
+        <div class="sci_sphere-display">
+            <div class="sci_sphere-item">
+                <div class="sci_circle sci_bg-cherry">
+                    <span class="sci_hex">#3A090D</span>
+                </div>
+                <div class="sci_sphere-label">
+                    <h3>Deep Cherry</h3>
+                    <p>The tone of ripe elegance and the fruit’s inner scent.</p>
+                </div>
+            </div>
+
+            <div class="sci_sphere-item">
+                <div class="sci_circle sci_bg-gold">
+                    <span class="sci_hex">#B59E7A</span>
+                </div>
+                <div class="sci_sphere-label">
+                    <h3>Harvest Light</h3>
+                    <p>The warmth of sandy subsoil and late-summer sun.</p>
+                </div>
+            </div>
+
+            <div class="sci_sphere-item">
+                <div class="sci_circle sci_bg-paper">
+                    <span class="sci_hex">#FDFCFB</span>
+                </div>
+                <div class="sci_sphere-label">
+                    <h3>Paper Silk</h3>
+                    <p>A pure surface where the story begins.</p>
+                </div>
+            </div>
+
+            <div class="sci_sphere-item">
+                <div class="sci_circle sci_bg-graphite">
+                    <span class="sci_hex">#1A1A1A</span>
+                </div>
+                <div class="sci_sphere-label">
+                    <h3>Midnight Ink</h3>
+                    <p>Modern contrast and quiet authority.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .sci_sphere-section {
+        --c-cherry: #3A090D;
+        --c-gold: #B59E7A;
+        --c-paper: #FDFCFB;
+        --c-graphite: #1A1A1A;
+        
+        background-color: var(--c-paper);
+        padding: clamp(80px, 12vw, 150px) 5%;
+        overflow: hidden;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .sci_sphere-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    /* Tipográfia hangsúlya */
+    .sci_sphere-header {
+        max-width: 500px;
+    }
+
+    .sci_tagline {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5em;
+        color: var(--c-gold);
+        display: block;
+        margin-bottom: 25px;
+        font-weight: 700;
+    }
+
+    .sci_sphere-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        color: var(--c-cherry);
+        line-height: 0.9;
+        margin-bottom: 35px;
+        letter-spacing: -0.02em;
+    }
+
+    .sci_and-text {
+        font-family: 'Beth Ellen', cursive;
+        font-size: 0.4em;
+        vertical-align: middle;
+        margin: 0 15px;
+        color: var(--c-gold);
+    }
+
+    .sci_accent-serif {
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .sci_sphere-lead {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--c-graphite);
+        opacity: 0.8;
+        font-weight: 300;
+    }
+
+    /* Gömbök megjelenítése */
+    .sci_sphere-display {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        perspective: 1000px;
+    }
+
+    .sci_sphere-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .sci_sphere-item:hover {
+        transform: translateY(-20px);
+    }
+
+    /* A Meggy-gömb stílusa */
+    .sci_circle {
+        width: clamp(100px, 12vw, 180px);
+        height: clamp(100px, 12vw, 180px);
+        border-radius: 50%;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        /* Finom 3D hatás (meggy-szerű fény) */
+        box-shadow: inset -15px -15px 30px rgba(0,0,0,0.1), 
+                    20px 20px 40px rgba(0,0,0,0.05);
+        transition: box-shadow 0.4s ease;
+    }
+
+    .sci_bg-cherry { background-color: var(--c-cherry); color: rgba(255,255,255,0.4); }
+    .sci_bg-gold   { background-color: var(--c-gold); color: rgba(255,255,255,0.6); }
+    .sci_bg-paper  { background-color: var(--c-paper); color: rgba(0,0,0,0.2); border: 1px solid #eee; }
+    .sci_bg-graphite { background-color: var(--c-graphite); color: rgba(255,255,255,0.3); }
+
+    .sci_hex {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .sci_sphere-item:hover .sci_hex {
+        opacity: 1;
+    }
+
+    .sci_sphere-label h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        color: var(--c-cherry);
+    }
+
+    .sci_sphere-label p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #666;
+        max-width: 150px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+        .sci_sphere-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .sci_sphere-header {
+            margin: 0 auto 60px auto;
+        }
+        .sci_sphere-display {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .sci_sphere-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 20px;
+        }
+        .sci_sphere-item {
+            width: 100%;
+        }
+        .sci_circle {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 15px;
+        }
+        .sci_sphere-label p {
+            max-width: 100%;
+        }
+    }
+</style>
+
+<section class="sci_story-section">
+    <div class="sci_story-container">
+        
+        <article class="sci_chapter">
+            <div class="sci_chapter-meta">CHAPTER I</div>
+            <h2 class="sci_story-heading">The Weight of the <span class="sci_bold-inter">Ground</span></h2>
+            <p class="sci_story-p">
+                Every story begins where light barely reaches. In the deeper layers of the earth, within dark, humus-rich sandy soil, where roots cling in silence. The bold, geometric forms of the <strong>INTER</strong> typeface evoke this quiet force: support, gravity, and the patience of time. At this stage, typography remains raw and restrained—like the material itself, before fire and transformation set the story in motion.
+            </p>
+
+            <div class="sci_type-sample sci_sample-ground">
+                ABCDEFGHIJKLMNOPQRSTUVWXYZ <br>
+                0123456789 / TERROIR FOCUS
+            </div>
+        </article>
+
+        <article class="sci_chapter sci_align-right">
+            <div class="sci_chapter-meta">CHAPTER II</div>
+            <h2 class="sci_story-heading">The Elegance of <span class="sci_italic-playfair">Fire</span></h2>
+            <p class="sci_story-p">
+                When the mash meets heat, resistance slowly gives way and heavy forms begin to soften. The serifs of <strong>PLAYFAIR DISPLAY</strong> rise gently from the text, like steam lifting above a copper still. The tension between thin and thick strokes reflects the essence of distillation: the balance of letting go and preserving—where only what truly matters remains.
+            </p>
+            <div class="sci_type-sample sci_sample-heat">
+                <i>The alchemy of Fürtös…</i>
+            </div>
+        </article>
+
+        <article class="sci_chapter">
+            <div class="sci_chapter-meta">CHAPTER III</div>
+            <h2 class="sci_story-heading">The Memory of <span class="sci_script-beth">Scent</span></h2>
+            <p class="sci_story-p">
+                At the end of the process, there is no weight, no noise—only essence. The free, handwritten lines of <strong>BETH ELLEN</strong> do not seek perfection. They drift across white space like the aroma of pálinka above a glass—intangible and deeply personal. This typographic gesture brings the story close to the human hand: the moment when careful work becomes a quiet ritual.
+            </p>
+            <div class="sci_type-sample sci_sample-spirit">
+                the pure heart of the fruit
+            </div>
+        </article>
+
+        <footer class="sci_story-footer">
+            <div class="sci_final-composition">
+                <span class="sci_final-label">The Moment Passed On</span>
+                <div class="sci_brand-lockup">
+                    <span class="sci_f-1">Újfehértó</span>
+                    <span class="sci_f-2">FÜRTÖS</span>
+                    <span class="sci_f-3">A Contemporary Ritual, 2026</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</section>
+
+
+<style>
+    .sci_story-section {
+        --c-cherry: #3A090D;
+        --c-gold: #B59E7A;
+        --c-paper: #FDFCFB;
+        --c-graphite: #1A1A1A;
+        
+        background-color: var(--c-paper);
+        padding: clamp(60px, 12vw, 150px) 5%;
+        font-family: 'Inter', sans-serif;
+        color: var(--c-graphite);
+    }
+
+    .sci_story-container {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* Fejezet stílusok */
+    .sci_chapter {
+        margin-bottom: clamp(80px, 15vw, 180px);
+        position: relative;
+    }
+
+    .sci_chapter-meta {
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--c-gold);
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .sci_story-heading {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        color: var(--c-cherry);
+        line-height: 1.1;
+        margin-bottom: 30px;
+    }
+
+    .sci_bold-inter {
+        font-family: 'Inter', sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        color: var(--c-graphite);
+    }
+
+    .sci_italic-playfair {
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .sci_script-beth {
+        font-family: 'Beth Ellen', cursive;
+        font-size: 0.6em;
+        color: var(--c-gold);
+        vertical-align: middle;
+    }
+
+    .sci_story-p {
+        font-size: clamp(1rem, 1.3vw, 1.2rem);
+        line-height: 1.8;
+        font-weight: 300;
+        color: #444;
+        max-width: 600px;
+        margin-bottom: 40px;
+    }
+
+    /* Minták megjelenítése */
+    .sci_type-sample {
+        padding: 40px;
+        border-radius: 2px;
+        font-size: 1.2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sci_sample-ground {
+        background: #1A1A1A;
+        color: #FDFCFB;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-align: center;
+    }
+
+    .sci_sample-heat {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: var(--c-cherry);
+        border: 1px solid rgba(58, 9, 13, 0.1);
+        text-align: center;
+    }
+
+    .sci_sample-spirit {
+        font-family: 'Beth Ellen', cursive;
+        font-size: 2rem;
+        color: var(--c-gold);
+        text-align: center;
+    }
+
+    /* Igazítások */
+    .sci_align-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .sci_align-right .sci_story-p {
+        text-align: right;
+    }
+
+    /* Záró kompozíció */
+    .sci_story-footer {
+        border-top: 1px solid rgba(0,0,0,0.1);
+        padding-top: 80px;
+        text-align: center;
+    }
+
+    .sci_final-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.5em;
+        text-transform: uppercase;
+        color: var(--c-gold);
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    .sci_brand-lockup {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sci_f-1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--c-cherry); font-style: italic; }
+    .sci_f-2 { font-weight: 900; font-size: 1.5rem; letter-spacing: 0.6em; color: var(--c-graphite); }
+    .sci_f-3 { font-family: 'Beth Ellen', cursive; font-size: 1.2rem; color: var(--c-gold); }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .sci_align-right {
+            align-items: flex-start;
+            text-align: left;
+        }
+        .sci_align-right .sci_story-p {
+            text-align: left;
+        }
+        .sci_story-heading {
+            font-size: 2.5rem;
+        }
+        .sci_sample-heat {
+            font-size: 1.5rem;
+        }
+        .sci_f-1 { font-size: 2rem; }
+        .sci_f-2 { font-size: 1rem; }
+    }
+</style>
+
+<section class="luxe_intro">
+    <div class="luxe_grain"></div>
+    
+    <div class="luxe_wrapper">
+        
+        <div class="luxe_visual">
+            <div class="luxe_artifact">
+                <div class="luxe_line_top"></div>
+                <div class="luxe_core">
+                    <div class="luxe_orb"></div>
+                    <div class="luxe_halo_static"></div>
+                    <div class="luxe_halo_pulse"></div>
+                </div>
+                <div class="luxe_line_bottom"></div>
+            </div>
+        </div>
+
+        <div class="luxe_content">
+            <header class="luxe_header">
+                <p class="luxe_brand_tag">Újfehértó Fürtös Sour Cherry</p>
+                <h1 class="luxe_h1">
+                    Metamor<span class="luxe_italic">phosis</span>
+                </h1>
+            </header>
+            
+            <div class="luxe_manifesto">
+                <div class="luxe_accent_bar"></div>
+                <p class="luxe_lead">
+                    From the deep burgundy silence of the orchard <br>
+                    to the radiance of crystal glass.
+                </p>
+                <p class="luxe_p">
+                    Three passages where time and discipline quietly shape raw fruit into noble essence. A material journey toward elevation—where nature and technology find their balance.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<style>
+    .luxe_intro {
+        /* Színpaletta: Mély, bársonyos bordó és antik arany */
+        --c-bg: #120305; 
+        --c-accent: #B59E7A;
+        --c-cherry-vibe: #2D080C;
+        --c-white-gold: #F4F1ED;
+        
+        background: radial-gradient(circle at 20% 50%, var(--c-cherry-vibe) 0%, var(--c-bg) 100%);
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        color: var(--c-white-gold);
+        font-family: 'Inter', sans-serif;
+    }
+
+    .luxe_grain {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url('https://www.transparenttextures.com/patterns/black-linen.png');
+        opacity: 0.12;
+        pointer-events: none;
+    }
+
+    .luxe_wrapper {
+        position: relative;
+        z-index: 2;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 5%;
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 100px;
+        align-items: center;
+    }
+
+    /* --- VIZUÁLIS ELEM (A TENGELY) --- */
+    .luxe_artifact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 400px;
+    }
+
+    .luxe_line_top, .luxe_line_bottom {
+        width: 0.5px;
+        flex-grow: 1;
+        background: linear-gradient(to bottom, transparent, var(--c-accent), transparent);
+        opacity: 0.4;
+    }
+
+    .luxe_core {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        margin: 40px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .luxe_orb {
+        width: 10px;
+        height: 10px;
+        background: var(--c-accent);
+        border-radius: 50%;
+        box-shadow: 0 0 25px rgba(181, 158, 122, 0.5);
+        z-index: 5;
+    }
+
+    .luxe_halo_static {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        border: 0.5px solid var(--c-accent);
+        border-radius: 50%;
+        opacity: 0.2;
+    }
+
+    .luxe_halo_pulse {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 0.5px solid var(--c-accent);
+        border-radius: 50%;
+        animation: luxePulse 8s infinite ease-in-out;
+    }
+
+    @keyframes luxePulse {
+        0%, 100% { transform: scale(0.6); opacity: 0; }
+        50% { transform: scale(1.2); opacity: 0.3; }
+    }
+
+    /* --- TIPOGRÁFIA --- */
+    .luxe_brand_tag {
+        font-size: 0.75rem;
+        letter-spacing: 0.7em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+
+    .luxe_h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3.5rem, 9vw, 8.5rem);
+        line-height: 0.85;
+        margin-bottom: 50px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+    }
+
+    .luxe_italic {
+        font-style: italic;
+        color: var(--c-accent);
+    }
+
+    .luxe_manifesto {
+        position: relative;
+        padding-left: 50px;
+    }
+
+    .luxe_accent_bar {
+        position: absolute;
+        left: 0; top: 12px;
+        width: 1px; height: 100%;
+        background: linear-gradient(to bottom, var(--c-accent), transparent);
+    }
+
+    .luxe_lead {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-style: italic;
+        line-height: 1.35;
+        margin-bottom: 35px;
+    }
+
+    .luxe_p {
+        font-size: 1.15rem;
+        line-height: 1.9;
+        font-weight: 300;
+        color: rgba(244, 241, 237, 0.65);
+        max-width: 550px;
+    }
+
+    /* Mobile */
+    @media (max-width: 1024px) {
+        .luxe_wrapper { grid-template-columns: 1fr; text-align: center; }
+        .luxe_visual { display: none; }
+        .luxe_manifesto { padding-left: 0; }
+        .luxe_accent_bar { display: none; }
+        .luxe_p { margin: 0 auto; }
+    }
+</style>
+
+
+<section class="sci_origin-section">
+    <div class="sci_origin-container">
+        
+        <div class="sci_origin-grid">
+            
+            <div class="sci_origin-content-area">
+                <header class="sci_origin-header">
+                    <span class="sci_origin-tag">Metamorphosis I</span>
+                    <h2 class="sci_origin-title">
+                        I. The Purity of <br>
+                        <span class="sci_origin-script">Raw Material</span>
+                    </h2>
+                </header>
+                
+                <div class="sci_origin-body">
+                    <p class="sci_origin-p">
+                        Everything is decided in the orchard. Only sun-ripened, flawless <strong>Fürtös Sour Cherries</strong> are destined for fermentation. After destoning and crushing, the fruit rests in cool vessels, where the natural sugars begin their slow, disciplined transformation.
+                    </p>
+                    <p class="sci_origin-p">
+                        It is in this phase that the pálinka’s marzipan character is born—along a precise threshold, where the closed world of the stone releases only what is essential to flavor. Careful control keeps the aroma pure and holds back what would remain raw. As this balance settles, <strong>heavy-draped velvet</strong> becomes a quiet accent on the table, echoing the fruit’s inner density.
+                    </p>
+                </div>
+
+                <div class="sci_origin-footer-tag">
+                    <span class="sci_line"></span>
+                    <span class="sci_label">Organic Origin</span>
+                </div>
+            </div>
+
+            <div class="sci_origin-visual-area">
+                <div class="sci_origin-artwork">
+                    <div class="sci_draw-cherry-core">
+                        <div class="sci_cherry-stem"></div>
+                    </div>
+                    <div class="sci_draw-velvet-wave">
+                        <svg viewBox="0 0 100 100" class="sci_wave-svg">
+                            <path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="#3A090D" stroke-width="0.5" />
+                        </svg>
+                    </div>
+                    <div class="sci_aroma-dot dot-1"></div>
+                    <div class="sci_aroma-dot dot-2"></div>
+                    <div class="sci_aroma-dot dot-3"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .sci_origin-section {
+        --c-cherry: #3A090D;
+        --c-gold: #B59E7A;
+        --c-paper: #FDFCFB;
+        --c-ink: #1A1A1A;
+        background-color: var(--c-paper);
+        padding: 120px 5%;
+        font-family: 'Inter', sans-serif;
+        color: var(--c-ink);
+    }
+
+    .sci_origin-container { max-width: 1100px; margin: 0 auto; }
+
+    .sci_origin-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: clamp(40px, 8vw, 100px);
+        align-items: center;
+    }
+
+    /* --- CSS RAJZ: ALAPANYAG ÉS TEXTÚRA --- */
+    .sci_origin-artwork {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* A Meggy magja/magja */
+    .sci_draw-cherry-core {
+        width: 80px;
+        height: 85px;
+        border: 1px solid var(--c-cherry);
+        border-radius: 50% 50% 45% 45%;
+        position: relative;
+        box-shadow: inset 0 0 15px rgba(58, 9, 13, 0.05);
+    }
+
+    .sci_cherry-stem {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        width: 40px;
+        height: 45px;
+        border-left: 1px solid var(--c-gold);
+        border-top: 1px solid var(--c-gold);
+        border-radius: 40px 0 0 0;
+        transform: rotate(10deg);
+    }
+
+    /* Hullámzó Bársony vonal (CSS + SVG) */
+    .sci_draw-velvet-wave {
+        position: absolute;
+        width: 200px;
+        top: 60%;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0.6;
+    }
+
+    .sci_wave-svg {
+        width: 100%;
+        overflow: visible;
+    }
+
+    /* Aroma "lebegés" animáció */
+    .sci_aroma-dot {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--c-gold);
+        border-radius: 50%;
+        opacity: 0;
+        animation: aromaFloat 4s infinite linear;
+    }
+
+    .dot-1 { left: 40%; animation-delay: 0s; }
+    .dot-2 { left: 55%; animation-delay: 1.5s; }
+    .dot-3 { left: 50%; animation-delay: 3s; }
+
+    @keyframes aromaFloat {
+        0% { transform: translateY(20px); opacity: 0; }
+        50% { opacity: 0.6; }
+        100% { transform: translateY(-60px); opacity: 0; }
+    }
+
+    /* --- TARTALOM --- */
+    .sci_origin-tag {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5em;
+        color: var(--c-gold);
+        font-weight: 700;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .sci_origin-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+        color: var(--c-cherry);
+        line-height: 0.95;
+        margin-bottom: 40px;
+    }
+
+    .sci_origin-script {
+        font-family: 'Beth Ellen', cursive;
+        font-size: 0.35em;
+        color: var(--c-gold);
+    }
+
+    .sci_origin-p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        font-weight: 300;
+        color: #444;
+        margin-bottom: 25px;
+    }
+
+    .sci_origin-footer-tag {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 50px;
+    }
+
+    .sci_line { width: 40px; height: 1px; background: var(--c-gold); }
+    .sci_label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--c-gold); }
+
+    /* Mobile */
+    @media (max-width: 850px) {
+        .sci_origin-grid { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+        .sci_origin-visual-area { order: -1; }
+        .sci_origin-footer-tag { justify-content: center; }
+        .sci_origin-p { max-width: 600px; margin-left: auto; margin-right: auto; }
+    }
+</style>
+
+<section class="sci_fire-section">
+    <div class="sci_fire-container">
+        
+        <div class="sci_fire-grid">
+            
+            <div class="sci_fire-visual-area">
+                <div class="sci_fire-artwork">
+                    
+                    <div class="sci_draw-pot-base"></div>
+                    <div class="sci_draw-dome-top"></div>
+                    <div class="sci_draw-swan-neck"></div>
+                    
+                    <div class="sci_draw-coil-wrap">
+                        <div class="sci_coil-ring"></div>
+                        <div class="sci_coil-ring"></div>
+                        <div class="sci_coil-ring"></div>
+                    </div>
+
+                    <div class="sci_heat-glow"></div>
+                </div>
+            </div>
+
+            <div class="sci_fire-content-area">
+                <header class="sci_fire-header">
+                    <span class="sci_fire-tag">Metamorphosis II</span>
+                    <h2 class="sci_fire-title">
+                        II. The Discipline of <br>
+                        <span class="sci_fire-script">Fire</span>
+                    </h2>
+                </header>
+                
+                <div class="sci_fire-body">
+                    <p class="sci_fire-p">
+                        Within copper stills, temperature is governed with precision: rising vapors quietly return to liquid as they pass through cooling coils. This technological discipline is echoed in the firm, almost architectural silhouette of <strong>antiqued copper candleholders</strong>.
+                    </p>
+                    <p class="sci_fire-p">
+                        The warmth of fire draws out essence in the distillery, while candlelight at the table awakens the subtle textures of copper and gold. Here, a silent act of selection takes place: heads and tails are set aside, leaving only the most refined <strong>heart cut</strong>.
+                    </p>
+                </div>
+
+                <div class="sci_fire-footer-tag">
+                    <span class="sci_line"></span>
+                    <span class="sci_label">Technological Aura</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .sci_fire-section {
+        --c-cherry: #3A090D;
+        --c-gold: #B59E7A;
+        --c-paper: #FDFCFB;
+        --c-ink: #1A1A1A;
+        background-color: var(--c-paper);
+        padding: 120px 5%;
+        font-family: 'Inter', sans-serif;
+        color: var(--c-ink);
+    }
+
+    .sci_fire-container { max-width: 1100px; margin: 0 auto; }
+
+    .sci_fire-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: clamp(40px, 8vw, 100px);
+        align-items: center;
+    }
+
+    /* --- CSS RAJZ: A RÉZ ARCHITEKTÚRA --- */
+    .sci_fire-artwork {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Az Üst alapja */
+    .sci_draw-pot-base {
+        position: absolute;
+        bottom: 80px;
+        width: 110px;
+        height: 70px;
+        border: 1px solid var(--c-gold);
+        border-radius: 5px 5px 35px 35px;
+        background: transparent;
+    }
+
+    /* A Sisak */
+    .sci_draw-dome-top {
+        position: absolute;
+        bottom: 150px;
+        width: 110px;
+        height: 60px;
+        border: 1px solid var(--c-gold);
+        border-bottom: none;
+        border-radius: 55px 55px 0 0;
+    }
+
+    /* A Hattyúnyak (vékony csatorna) */
+    .sci_draw-swan-neck {
+        position: absolute;
+        bottom: 210px;
+        left: 50%;
+        width: 80px;
+        height: 50px;
+        border-top: 1px solid var(--c-gold);
+        border-right: 1px solid var(--c-gold);
+        border-radius: 0 40px 0 0;
+        transform: translateX(10px);
+    }
+
+    /* A Hűtőspirál (egymás alatti gyűrűk) */
+    .sci_draw-coil-wrap {
+        position: absolute;
+        bottom: 120px;
+        right: 15%;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .sci_coil-ring {
+        width: 40px;
+        height: 12px;
+        border: 1px solid var(--c-gold);
+        border-radius: 50%;
+        opacity: 0.6;
+    }
+
+    /* Izzás effekt (A tűz fegyelme) */
+    .sci_heat-glow {
+        position: absolute;
+        bottom: 70px;
+        width: 140px;
+        height: 20px;
+        background: radial-gradient(circle, rgba(181, 158, 122, 0.15) 0%, transparent 70%);
+        filter: blur(5px);
+    }
+
+    /* --- TARTALOM --- */
+    .sci_fire-tag {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5em;
+        color: var(--c-gold);
+        font-weight: 700;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .sci_fire-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+        color: var(--c-cherry);
+        line-height: 0.95;
+        margin-bottom: 40px;
+    }
+
+    .sci_fire-script {
+        font-family: 'Beth Ellen', cursive;
+        font-size: 0.35em;
+        color: var(--c-gold);
+    }
+
+    .sci_fire-p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        font-weight: 300;
+        color: #444;
+        margin-bottom: 25px;
+    }
+
+    .sci_fire-footer-tag {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 50px;
+    }
+
+    .sci_line { width: 40px; height: 1px; background: var(--c-gold); }
+    .sci_label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--c-gold); }
+
+    /* Mobile */
+    @media (max-width: 850px) {
+        .sci_fire-grid { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+        .sci_fire-visual-area { order: -1; height: 350px; }
+        .sci_fire-footer-tag { justify-content: center; }
+        .sci_fire-p { max-width: 600px; margin-left: auto; margin-right: auto; }
+    }
+</style>
+
+<section class="sci_silence-section">
+    <div class="sci_silence-container">
+        
+        <div class="sci_silence-grid">
+            
+            <div class="sci_silence-content-area">
+                <header class="sci_silence-header">
+                    <span class="sci_silence-tag">Metamorphosis III</span>
+                    <h2 class="sci_silence-title">
+                        III. The Silence <br>
+                        <span class="sci_silence-script">of Time</span>
+                    </h2>
+                </header>
+                
+                <div class="sci_silence-body">
+                    <p class="sci_silence-p">
+                        Fresh distillate is still restless. It is placed into barrels, where darkness, wood, and stillness surround it. There is no urgency here—time works slowly, aromas begin to converge, and character gradually quiets.
+                    </p>
+                    <p class="sci_silence-p">
+                        Over months of barrel aging, the spirit absorbs the hushed presence of wood. Texture smooths, flavors deepen, and an inner balance emerges—one without excess noise, leaving only the fruit’s refined essence.
+                    </p>
+                </div>
+
+                <div class="sci_silence-footer-tag">
+                    <span class="sci_line"></span>
+                    <span class="sci_label">The Rhythm of Refinement</span>
+                </div>
+            </div>
+
+            <div class="sci_silence-visual-area">
+                <div class="sci_silence-artwork">
+                    
+                    <div class="sci_draw-glass-wall"></div>
+                    <div class="sci_draw-silk-drop"></div>
+                    
+                    <div class="sci_time-layers">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="sci_smoke-aura"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .sci_silence-section {
+        --c-cherry: #3A090D;
+        --c-gold: #B59E7A;
+        --c-paper: #FDFCFB;
+        --c-ink: #1A1A1A;
+        background-color: var(--c-paper);
+        padding: 120px 5%;
+        font-family: 'Inter', sans-serif;
+        color: var(--c-ink);
+    }
+
+    .sci_silence-container { max-width: 1100px; margin: 0 auto; }
+
+    .sci_silence-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: clamp(40px, 8vw, 100px);
+        align-items: center;
+    }
+
+    /* --- CSS RAJZ: AZ IDŐ ÉS AZ ÜVEG --- */
+    .sci_silence-artwork {
+        position: relative;
+        width: 100%;
+        height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Az üvegfal sziluettje - extrém vékony vonal */
+    .sci_draw-glass-wall {
+        width: 100px;
+        height: 200px;
+        border-left: 0.5px solid var(--c-gold);
+        border-right: 0.5px solid var(--c-gold);
+        border-bottom: 0.5px solid var(--c-gold);
+        border-radius: 0 0 50px 50px;
+        position: relative;
+        opacity: 0.6;
+    }
+
+    /* A selymes csepp - a letisztult párlat */
+    .sci_draw-silk-drop {
+        position: absolute;
+        top: 40%;
+        width: 12px;
+        height: 18px;
+        border: 1px solid var(--c-gold);
+        border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+        box-shadow: 0 0 10px rgba(181, 158, 122, 0.2);
+        animation: silkFloat 6s infinite ease-in-out;
+    }
+
+    @keyframes silkFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(15px); }
+    }
+
+    /* Az Idő rétegei (hajszálvékony horizontális vonalak) */
+    .sci_time-layers {
+        position: absolute;
+        width: 150px;
+        height: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0.2;
+    }
+
+    .sci_time-layers span {
+        width: 100%;
+        height: 1px;
+        background: var(--c-gold);
+    }
+
+    /* Füstös aura */
+    .sci_smoke-aura {
+        position: absolute;
+        width: 120px;
+        height: 160px;
+        background: radial-gradient(ellipse, rgba(26, 26, 26, 0.03) 0%, transparent 80%);
+        border-radius: 40%;
+        z-index: -1;
+    }
+
+    /* --- TARTALOM --- */
+    .sci_silence-tag {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5em;
+        color: var(--c-gold);
+        font-weight: 700;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .sci_silence-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+        color: var(--c-cherry);
+        line-height: 0.95;
+        margin-bottom: 40px;
+    }
+
+    .sci_silence-script {
+        font-family: 'Beth Ellen', cursive;
+        font-size: 0.35em;
+        color: var(--c-gold);
+    }
+
+    .sci_silence-p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        font-weight: 300;
+        color: #444;
+        margin-bottom: 25px;
+    }
+
+    .sci_silence-footer-tag {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 50px;
+    }
+
+    .sci_line { width: 40px; height: 1px; background: var(--c-gold); }
+    .sci_label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--c-gold); }
+
+    /* Mobile */
+    @media (max-width: 850px) {
+        .sci_silence-grid { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+        .sci_silence-visual-area { order: -1; height: 300px; }
+        .sci_silence-footer-tag { justify-content: center; }
+        .sci_silence-p { max-width: 600px; margin-left: auto; margin-right: auto; }
+    }
+</style>
+
+<section class="aura_premium-final">
+    <div class="aura_container">
+        
+        <div class="aura_visual-stage">
+            <div class="aura_alchemy-grid">
+                <div class="aura_origin-line"></div>
+                
+                <div class="aura_essence-drop"></div>
+                
+                <div class="aura_crystal-glass">
+                    <div class="aura_impact-wave"></div>
+                    <div class="aura_spirit-level"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="aura_content-stage">
+            <header class="aura_header">
+                <span class="aura_subtitle">Final Maturation</span>
+                <h2 class="aura_title">
+                    The Last <br>
+                    <span class="aura_title-italic">Transformation</span>
+                </h2>
+            </header>
+
+            <div class="aura_body">
+                <p class="aura_text">
+                    The ritual is fulfilled. The final drop does not conclude—it preserves the constant presence of quality. As it meets crystal, every layer of the <strong>Fürtös Sour Cherry</strong> is quietly revealed: silky texture, depth of flavor, the timeless essence of the spirit.
+                </p>
+
+                <div class="aura_divider-wrap">
+                    <div class="aura_dot"></div>
+                    <div class="aura_line"></div>
+                    <div class="aura_dot"></div>
+                </div>
+
+                <footer class="aura_footer">
+                    <span class="aura_brand">Esküvői Szimfóniák</span>
+                    <span class="aura_location">Est. 2026</span>
+                </footer>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<style>
+    /* Prémium Alapbeállítások */
+    .aura_premium-final {
+        --c-deep-cherry: #2A0508;
+        --c-champagne: #C5B358;
+        --c-paper: #F9F7F5; /* Még finomabb, meleg papírszín */
+        --c-text: #1A1A1A;
+        
+        background-color: var(--c-paper);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 5%;
+        font-family: 'Inter', -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .aura_container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 100px;
+        align-items: center;
+    }
+
+    /* --- CSS ART: MINIMÁL ALKÍMIA --- */
+    .aura_visual-stage {
+        position: relative;
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-right: 1px solid rgba(0,0,0,0.03); /* Finom elválasztás a térben */
+    }
+
+    .aura_alchemy-grid {
+        position: relative;
+        width: 200px;
+        height: 400px;
+    }
+
+    .aura_origin-line {
+        position: absolute;
+        top: 0; left: 50%;
+        width: 1px; height: 60px;
+        background: linear-gradient(to bottom, transparent, var(--c-champagne));
+    }
+
+    .aura_crystal-glass {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 160px;
+        border-left: 0.5px solid rgba(197, 179, 88, 0.3);
+        border-right: 0.5px solid rgba(197, 179, 88, 0.3);
+        border-bottom: 0.5px solid var(--c-champagne);
+        border-radius: 0 0 50px 50px;
+    }
+
+    .aura_spirit-level {
+        position: absolute;
+        bottom: 15px;
+        left: 20%;
+        width: 60%;
+        height: 1px;
+        background: var(--c-champagne);
+        opacity: 0.4;
+    }
+
+    /* A CSEPP ANIMÁCIÓJA */
+    .aura_essence-drop {
+        position: absolute;
+        top: 60px;
+        left: 50%;
+        width: 6px;
+        height: 10px;
+        background: var(--c-deep-cherry);
+        border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+        transform: translateX(-50%);
+        opacity: 0;
+        animation: dropJourney 6s infinite cubic-bezier(0.4, 0, 1, 1);
+    }
+
+    /* A BECSAPÓDÁS */
+    .aura_impact-wave {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        width: 50px;
+        height: 25px;
+        border-top: 1px solid var(--c-champagne);
+        border-radius: 50% 50% 0 0;
+        transform: translateX(-50%) scale(0);
+        opacity: 0;
+        animation: impactSplash 6s infinite;
+    }
+
+    @keyframes dropJourney {
+        0% { top: 60px; opacity: 0; }
+        10% { opacity: 1; }
+        40% { top: 320px; opacity: 1; transform: translateX(-50%) scale(1); }
+        42% { top: 330px; opacity: 0; transform: translateX(-50%) scale(1.4); }
+        100% { opacity: 0; }
+    }
+
+    @keyframes impactSplash {
+        0%, 41% { transform: translateX(-50%) scale(0); opacity: 0; }
+        43% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+        55% { transform: translateX(-50%) scale(2); opacity: 0; }
+        100% { opacity: 0; }
+    }
+
+    /* --- TIPOGRÁFIA ÉS TÉR --- */
+    .aura_subtitle {
+        font-size: 0.7rem;
+        letter-spacing: 0.7em;
+        text-transform: uppercase;
+        color: var(--c-champagne);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 25px;
+    }
+
+    .aura_title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 5vw, 4.5rem);
+        line-height: 1.1;
+        color: var(--c-text);
+        font-weight: 400;
+        margin-bottom: 40px;
+    }
+
+    .aura_title-italic {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        color: var(--c-deep-cherry);
+    }
+
+    .aura_text {
+        font-size: 1.1rem;
+        line-height: 1.9;
+        font-weight: 300;
+        color: #555;
+        margin-bottom: 50px;
+        max-width: 450px;
+    }
+
+    /* Osztóvonal */
+    .aura_divider-wrap {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 50px;
+    }
+    .aura_line { width: 40px; height: 0.5px; background: var(--c-champagne); }
+    .aura_dot { width: 3px; height: 3px; background: var(--c-champagne); border-radius: 50%; }
+
+    /* Footer */
+    .aura_footer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .aura_brand {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-style: italic;
+        letter-spacing: 0.1em;
+        font-size: 0.9rem;
+    }
+    .aura_location {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--c-champagne);
+    }
+
+    /* Responsivity */
+    @media (max-width: 900px) {
+        .aura_container { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+        .aura_visual-stage { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.03); padding-bottom: 40px; }
+        .aura_text { margin: 0 auto 50px; }
+        .aura_divider-wrap { justify-content: center; }
+    }
+</style>
+<section class="cinema_gallery">
+    
+    <div class="cinema_slide">
+        <div class="cinema_bg">
+            <img src="/koncepcio/furtos/cover1.png" alt="Újfehértó Fürtös Sour Cherry Origin">
+            <div class="cinema_overlay v1"></div>
+        </div>
+        <div class="cinema_content">
+            <div class="cinema_top_meta">
+                <span class="cinema_coords">47.8031° N // 21.6802° E</span>
+                <div class="cinema_divider_short"></div>
+            </div>
+            <span class="cinema_tag">Terroir & Heritage</span>
+            <h2 class="cinema_title">
+                Silken <br>
+                <span class="cinema_italic">Sweetness</span>
+            </h2>
+            <p class="cinema_p">
+                The alchemy of deep burgundy pigments and natural sugars. A fruit carrying the full vitality of Szabolcs soil within its pulse.
+            </p>
+        </div>
+    </div>
+
+    <div class="cinema_slide">
+        <div class="cinema_bg">
+            <img src="/koncepcio/furtos/cover2.png" alt="Distillation Process">
+            <div class="cinema_overlay v2"></div>
+        </div>
+        <div class="cinema_content content_right">
+            <span class="cinema_tag">The Metamorphosis</span>
+            <h2 class="cinema_title">
+                Fire & <br>
+                <span class="cinema_italic">Crystal</span>
+            </h2>
+            <div class="cinema_line_horizontal"></div>
+            <p class="cinema_p">
+                Two lives arriving into disciplined union—where, after the trial of fire, a pure and shared form is born.
+            </p>
+        </div>
+    </div>
+
+    <div class="cinema_slide">
+        <div class="cinema_bg">
+            <img src="/koncepcio/furtos/cover3.png" alt="The Aura">
+            <div class="cinema_overlay v3"></div>
+        </div>
+        <div class="cinema_content content_center">
+            <div class="cinema_reveal_wrap">
+                <span class="cinema_tag">Fulfillment</span>
+                <h2 class="cinema_title_large">
+                    The Art of <span class="cinema_italic">ESKÜVŐI SZIMFÓNIÁK</span> <br>
+                </h2>
+                <div class="cinema_line_vertical"></div>
+                <p class="cinema_p_wide">
+                    Where concept and flavor become one.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+    :root {
+        --gold: #B59E7A;
+        --off-white: #FDFBFA;
+    }
+
+    .cinema_gallery {
+        background-color: #000;
+        width: 100%;
+        scroll-snap-type: y mandatory;
+        overflow-y: scroll;
+        height: 100vh;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .cinema_gallery::-webkit-scrollbar { display: none; }
+
+    .cinema_slide {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        scroll-snap-align: start;
+    }
+
+    .cinema_bg {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        z-index: 1;
+    }
+
+    .cinema_bg img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        filter: brightness(0.5) contrast(1.1);
+        transform: scale(1.02);
+        transition: transform 12s ease-out;
+    }
+
+    /* Finom közelítés animáció, amikor a slide látható */
+    .cinema_slide:hover .cinema_bg img {
+        transform: scale(1.1);
+    }
+
+    .cinema_overlay {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        z-index: 2;
+    }
+
+    .v1 { background: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.4) 50%, transparent 100%); }
+    .v2 { background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.8) 100%); }
+    .v3 { background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 90%); }
+
+    .cinema_content {
+        position: relative;
+        z-index: 10;
+        padding: 0 10%;
+        color: var(--off-white);
+        width: 100%;
+    }
+
+    .cinema_top_meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .cinema_coords {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.5em;
+        color: var(--gold);
+        opacity: 0.7;
+    }
+
+    .cinema_divider_short {
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.4;
+    }
+
+    .cinema_tag {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.8em;
+        text-transform: uppercase;
+        color: var(--gold);
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .cinema_title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 8vw, 7rem);
+        line-height: 0.9;
+        margin-bottom: 30px;
+        letter-spacing: -0.02em;
+    }
+
+    .cinema_title_large {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(4rem, 10vw, 9.5rem);
+        line-height: 0.85;
+    }
+
+    .cinema_italic {
+        font-style: italic;
+        color: var(--gold);
+    }
+
+    .cinema_p {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        max-width: 420px;
+        font-weight: 200;
+        color: rgba(255, 255, 255, 0.6);
+        border-left: 1px solid rgba(181, 158, 122, 0.3);
+        padding-left: 25px;
+    }
+
+    .cinema_p_wide {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        margin-top: 40px;
+        color: var(--gold);
+    }
+
+    .cinema_line_horizontal {
+        width: 120px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+        margin-bottom: 30px;
+    }
+
+    .cinema_line_vertical {
+        width: 1px;
+        height: 80px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        margin: 40px auto 0 auto;
+    }
+
+    .content_right {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .content_right .cinema_p {
+        border-left: none;
+        border-right: 1px solid rgba(181, 158, 122, 0.3);
+        padding-left: 0;
+        padding-right: 25px;
+    }
+
+    .content_center {
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+    }
+
+    /* Animáció megjelenéskor */
+    .cinema_content {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: revealIn 1.5s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes revealIn {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .cinema_title { font-size: 3rem; }
+        .cinema_title_large { font-size: 3.5rem; }
+        .cinema_p { font-size: 0.9rem; }
+    }
+</style>
+<script>
+    // Keressük meg a szekciót
+    const gallerySection = document.querySelector('.cinema_gallery');
+    let isSnapped = false;
+
+    // Csak akkor futtatjuk a logikát, ha az elem létezik (TypeScript/Astro fix)
+    if (gallerySection) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Ha a szekció legalább 20%-a látszik és még nem "ugrottunk" oda
+                if (entry.isIntersecting && entry.intersectionRatio > 0.2 && !isSnapped) {
+                    entry.target.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                    isSnapped = true;
+                }
+                
+                if (!entry.isIntersecting) {
+                    isSnapped = false;
+                }
+            });
+        }, { threshold: [0, 0.2, 0.9] });
+
+        observer.observe(gallerySection);
+    }
+</script>
+<footer class="k1_cta-section">
+    <div class="k1_glow-effect"></div>
+    <div class="k1_container">
+        
+        <div class="k1_footer-logo-wrapper">
+            <img src="/logo1.webp" alt="Brand logo" class="k1_footer-logo" />
+        </div>
+
+        <div class="k1_content_box">
+            <p class="k1_script-accent k1_large-script">I’d be glad to help</p>
+            <div class="k1_horizontal_divider"></div>
+            <p class="k1_text-body k1_cta-text">
+                If this quiet elegance feels true to your story, <br>
+                I’d be happy to help shape its visual world with you.
+            </p>
+        </div>
+
+        <div class="k1_action_wrapper">
+            <a href={`/${lang}/kapcsolat`} class="k1_btn-outline">
+                <span>Request a Consultation</span>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+
+    </div>
+</footer>
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Playfair+Display:ital,wght@1,400&display=swap');
+
+    .k1_cta-section {
+        position: relative;
+        background-color: #080808;
+        padding: 120px 0 100px 0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        color: #FDFBFA;
+    }
+
+    /* Finom háttér-derengés a prémium hatásért */
+    .k1_glow-effect {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(181, 158, 122, 0.05) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .k1_container {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 0 40px;
+    }
+
+    /* Logó stílus */
+    .k1_footer-logo-wrapper {
+    margin-bottom: 60px;
+    opacity: 0.9;
+    text-align: center;
+}
+
+.k1_footer-logo {
+    height: 60px;
+    width: auto;
+    filter: brightness(1.2);
+    display: inline-block;
+}
+
+
+    /* Tipográfia */
+    .k1_large-script {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        color: #B59E7A;
+        margin-bottom: 20px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+    }
+
+    .k1_horizontal_divider {
+        width: 60px;
+        height: 1px;
+        background: rgba(181, 158, 122, 0.4);
+        margin: 30px auto;
+    }
+
+    .k1_cta-text {
+        font-family: 'Inter', sans-serif;
+        font-weight: 200;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: rgba(253, 251, 250, 0.7);
+        max-width: 600px;
+        margin: 0 auto 50px auto;
+        letter-spacing: 0.02em;
+    }
+
+    /* Gomb animációval */
+    .k1_btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        padding: 18px 45px;
+        border: 1px solid rgba(181, 158, 122, 0.5);
+        color: #B59E7A;
+        text-decoration: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .k1_btn-outline span {
+        position: relative;
+        z-index: 2;
+    }
+
+    .k1_btn-outline svg {
+        width: 20px;
+        transition: transform 0.5s ease;
+    }
+
+    .k1_btn-outline:hover {
+        background-color: #B59E7A;
+        color: #000;
+        border-color: #B59E7A;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .k1_btn-outline:hover svg {
+        transform: translateX(5px);
+    }
+
+    /* Mobil nézet */
+    @media (max-width: 768px) {
+        .k1_cta-section { padding: 80px 0; }
+        .k1_large-script { font-size: 2.2rem; }
+        .k1_cta-text { font-size: 1rem; }
+        .k1_btn-outline { padding: 15px 35px; width: 100%; justify-content: center; }
+    }
+</style>
+<Footer lang={lang}/>
+</KoncepcioSingle>

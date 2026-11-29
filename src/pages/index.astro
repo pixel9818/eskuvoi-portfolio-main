@@ -1,0 +1,39 @@
+---
+// index.astro - A gyökér útvonal kezelője
+---
+
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <title>Esküvői Szimfóniák</title>
+    <link rel="canonical" href="https://eskuvoiszimfoniak.hu/hu/" />
+    <meta name="robots" content="noindex, follow" />
+    
+    <script is:inline data-cookieconsent="ignore">
+      (function() {
+        try {
+          const name = 'user-language-preference';
+          const cookieValue = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)')?.pop();
+          
+          const browserLang = (navigator.language || navigator.userLanguage).toLowerCase();
+          const isHungarian = browserLang.startsWith('hu');
+          
+          const targetLang = cookieValue || (isHungarian ? 'hu' : 'en');
+
+          // Átirányítás
+          window.location.replace('/' + targetLang + '/');
+        } catch (e) {
+          // Ha bármi hiba történne, fallback a magyarra
+          window.location.replace('/hu/');
+        }
+      })();
+    </script>
+
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/hu/" />
+    </noscript>
+  </head>
+  <body style="background: #fafafa;">
+    </body>
+</html>

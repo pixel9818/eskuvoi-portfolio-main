@@ -1,0 +1,87 @@
+---
+import "@/styles/global.css";
+import LanguageSwitch from "@/components/LanguageSwitch.astro";
+import NavBar from "@/components/NavBar.astro";
+import en from "@/i18n/en";
+import hu from "@/i18n/hu";
+import { seoData } from "@/data/seo";
+
+interface Props {
+  lang?: "hu" | "en";
+  page?: string;
+}
+
+const { 
+  lang = "hu", 
+  page = "default" 
+} = Astro.props;
+
+const copy = lang === "en" ? en : hu;
+const currentLangData = seoData[lang as keyof typeof seoData];
+const s = currentLangData[page as keyof typeof currentLangData] || currentLangData.default;
+
+// Biztonságos URL generálás
+const siteUrl = Astro.site ? Astro.site.origin : 'https://eskuvoiszimfoniak.hu';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+
+// SEO Kép URL
+const ogImageUrl = new URL(s.image, siteUrl);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <script 
+      is:inline 
+      type="text/javascript" 
+      id="Cookiebot" 
+      src="https://consent.cookiebot.eu/uc.js?cbid=8dd8abe0-e60c-4941-b7da-0190499858a4&implementation=gtm"
+    ></script>
+
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-PLQTZJW8');
+    </script>
+
+    <title>{s.title}</title>
+    <meta name="description" content={s.description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={s.title} />
+    <meta property="og:description" content={s.description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content={s.title} />
+    <meta property="twitter:description" content={s.description} />
+    <meta property="twitter:image" content={ogImageUrl} />
+
+    <link rel="alternate" hreflang="hu" href={new URL(Astro.url.pathname.replace(`/${lang}/`, "/hu/"), siteUrl)} />
+    <link rel="alternate" hreflang="en" href={new URL(Astro.url.pathname.replace(`/${lang}/`, "/en/"), siteUrl)} />
+  </head>
+  
+  <body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PLQTZJW8"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+
+    <LanguageSwitch current={lang} />
+    <NavBar copy={copy} lang={lang}/>
+    
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

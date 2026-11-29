@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ContactLayout from "@/components/ContactLayout.astro";
+
+// Itt már csak a nyelvet kapjuk meg (pl. az Astro dinamikus útvonalából vagy szülőjéből)
+const { lang = "hu" } = Astro.props;
+
+// Itt hivatkozunk a seo.ts-ben létrehozott kulcsra
+const pageKey = "kapcsolat";
+---
+
+<BaseLayout lang={lang} page={pageKey}>
+    <ContactLayout lang={lang} />
+</BaseLayout>
+
+<style is:global>
+  /* Megtartjuk az egyedi betűtípust, amit csak ez az oldal használ */
+  @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+
+  /* Globális alapbeállítások */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    background-color: #FCFAF8;
+    overflow-x: hidden;
+  }
+</style>

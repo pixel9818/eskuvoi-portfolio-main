@@ -1,0 +1,986 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/Footer.astro";
+
+const { lang = "en" } = Astro.props as { lang: "hu" | "en" }; 
+
+const translations = {
+  hu: {
+    pencilIntro: {
+      tag: "SZOLGÁLTATÁSOK",
+      title: "Minden egyetlen <br><i>vonallal</i> kezdődik.",
+      body: "A tervezés nálam manuális precizitással és közös gondolkodással indul. Munkám alapja a tiszta kommunikáció és az őszinte esztétika, kísérlek benneteket az úton az első skicctől a megvalósításig."
+    },
+    minimalVibe: {
+      mainTitle: "Választható <i>útvonalak</i>",
+      leftMeta: "alap szolgáltatás",
+      leftTitle: "Grafika",
+      leftText: "Minden egy üres papírlappal kezdődik. Megtervezem az eseményed teljes vizuális világát a meghívókon át az ültetőkártyákig. Figyelmem a finom textúrákra, a prémium papírokra és a kézzel fogható eleganciára összpontosul.",
+      rightMeta: "kiterjesztett szolgáltatás",
+      rightTitle: "Grafika + <i>Dekoráció</i>",
+      rightText: "Amikor a vizuális koncepció életre kel a térben. Ebben a folyamatban a grafikai tervezés mellett a teljes helyszíni látványért is felelek. Anyagválogatással, installációkkal és stylinggal gondoskodom róla, hogy a design és a dekoráció egyetlen, lélegző egységet alkosson.",
+      scrollText: "SZOLGÁLTATÁSOK ISMERTETÉSE"
+    },
+    gs: {
+      label: "01 // SZOLGÁLTATÁS ISMERTETŐ",
+      h2: "Grafikai tervezés",
+      col1: {
+        num: "ALAPOK",
+        title: "IDENTITÁS & VÍZIÓ",
+        item1: ["Személyes hangvétel", "A pár világának és történetének integrálása a vizuális koncepcióba."],
+        item2: ["A helyszín szelleme", "Az építészeti adottságokhoz szervesen illeszkedő design kialakítása."],
+        item3: ["Alapok lefektetése", "A vizuális irányvonal rögzítése, amely meghatározza az esemény karakterét."]
+      },
+      col2: {
+        num: "FOLYAMAT",
+        title: "NYOMAT & TEXTÚRA",
+        item1: ["Anyagválasztás", "Személyre szabott papír-szelekció: súly, textúra és tapintási élmény alapján."],
+        item2: ["Nyomdai eljárások", "Aranyozás, színes grafikai elemek, egyedi megoldások menedzselése."],
+        item3: ["Eseménygrafika", "Meghívó szettek, ültetőkártyák és kiegészítő nyomtatványok tervezése."]
+      },
+      col3: {
+        num: "LEZÁRÁS",
+        title: "ÁTADÁS ÉS UTÓÉLET",
+        item1: ["Fizikai átadás", "A készre gyártott nyomtatványok ellenőrzése, csomagolása és átadása papír formában."],
+        item2: ["Utószerkesztési biztonság", "Rugalmas támogatás az eseményig: pótlólagos gyártás és módosítások kezelése."],
+        item3: ["Gyártásgarancia", "Folyamatos minőségkontroll a műhelymunka során a tökéletes fizikai végeredményért."]
+      }
+    },
+    as: {
+      label: "02 // KITERJESZTETT SZOLGÁLTATÁS",
+      h2: "A grafikától a <i>térig</i>",
+      sideTitle: "Grafika + <i>Dekoráció</i>",
+      sideP: "Amikor a dekoráció és a grafika találkozik, a tervezés túllép a papíron. Segítek a teljes vizuális összeállításban, hogy minden textúra egyetlen egységet alkosson.",
+      spec1: ["CSOMAG", "Grafika + Dekoráció"],
+      spec2: ["FÓKUSZ", "Vizuális Folytonosság"],
+      bullet1: ["Anyag- és palettaválogatás", "Textúrák és tónusok finomhangolása a helyszín adottságaihoz."],
+      bullet2: ["Térbeli kompozíció", "Az elemek fizikai elrendezése és tudatos komponálása a harmonikus térélményért."],
+      bullet3: ["Vizuális kontroll", "Szakmai felügyelet a koncepciótól a helyszíni megvalósításig."],
+      step1: ["Helyszíni körbejárás", "Személyes bejárás során térképezzük fel a helyszín fényeit és arányait. Megvizsgáljuk a fókuszpontokat, hogy minden elem egyensúlyba kerüljön a térrel."],
+      step2: ["Fizikai mintázás", "Összeállítjuk az anyagtáblát: textileket, felületeket és nyomdai mintákat próbálunk össze, hogy a tapintható valóság visszaadja a koncepciót."],
+      step3: ["Kiépítés és Styling", "Az esemény napján az installációkat precíz styling keretében helyezzük el, így a grafika és a dekoráció egyetlen lélegző atmoszférává áll össze."]
+    },
+    catalog: {
+      label: "KATALÓGUS 2026",
+      title: "Minden részlet <br><i>egy helyen.</i>",
+      description: "Árlista, munkafolyamatok és esztétikai útmutató. Egy átfogó kiadvány, amely segít megalapozni közös projektünket.",
+      boxTitle: "KATALÓGUS",
+      action: "Megtekintés",
+      meta: "PDF - 4,2 MB",
+      hint: "Kattintson a megnyitáshoz"
+    },
+    footerNote: "A letölthető katalógusban minden fontos információt megtaláltok."
+  },
+  en: {
+    pencilIntro: {
+      tag: "SERVICES",
+      title: "Everything starts <br>with a <i>single line</i>.",
+      body: "For me, design begins with manual precision and collaborative thinking. My work is based on clear communication and honest aesthetics, guiding you on the journey from the first sketch to the final realization."
+    },
+    minimalVibe: {
+      mainTitle: "Available <i>paths</i>",
+      leftMeta: "base service",
+      leftTitle: "Graphic Design",
+      leftText: "Everything starts with a blank sheet of paper. I design the complete visual world of your event, from invitations to place cards. My focus is on delicate textures, premium papers, and tangible elegance.",
+      rightMeta: "extended service",
+      rightTitle: "Graphic Design + <i>Decor</i>",
+      rightText: "When the visual concept comes to life in the space. In this process, besides the graphic design, I am also responsible for the entire on-site visuals. With material selection, installations, and styling, I ensure that design and decoration form a single, breathing unity.",
+      scrollText: "SERVICE OVERVIEW"
+    },
+    gs: {
+      label: "01 // SERVICE OVERVIEW",
+      h2: "Graphic Design",
+      col1: {
+        num: "BASICS",
+        title: "IDENTITY & VISION",
+        item1: ["Personal Tone", "Integrating the couple's world and story into the visual concept."],
+        item2: ["Spirit of the Place", "Developing a design that fits seamlessly with the architectural features."],
+        item3: ["Laying Foundations", "Defining the visual direction that determines the character of the event."]
+      },
+      col2: {
+        num: "PROCESS",
+        title: "PRINT & TEXTURE",
+        item1: ["Material Selection", "Customized paper selection based on weight, texture, and tactile experience."],
+        item2: ["Printing Methods", "Managing gold foiling, colored graphic elements, and unique solutions."],
+        item3: ["Event Stationery", "Designing invitation suites, place cards, and supporting print materials."]
+      },
+      col3: {
+        num: "COMPLETION",
+        title: "DELIVERY & AFTERCARE",
+        item1: ["Physical Delivery", "Checking, packaging, and delivering finished prints in paper format."],
+        item2: ["Post-Edit Security", "Flexible support until the event: managing additional production and edits."],
+        item3: ["Production Guarantee", "Continuous quality control during workshop for the perfect physical outcome."]
+      }
+    },
+    as: {
+      label: "02 // EXTENDED SERVICE",
+      h2: "From Graphics to <i>Space</i>",
+      sideTitle: "Graphics + <i>Decor</i>",
+      sideP: "When decoration and graphics meet, design goes beyond paper. I assist in the full visual composition so every texture forms a single unit.",
+      spec1: ["PACKAGE", "Graphics + Decor"],
+      spec2: ["FOCUS", "Visual Continuity"],
+      bullet1: ["Material & Palette Selection", "Fine-tuning textures and tones to the characteristics of the venue."],
+      bullet2: ["Spatial Composition", "Physical arrangement and conscious composition of elements for a harmonic experience."],
+      bullet3: ["Visual Control", "Professional supervision from the concept to the on-site realization."],
+      step1: ["Site Walkthrough", "Mapping out the lights and proportions of the venue during a personal visit. Identifying focal points to balance all elements with the space."],
+      step2: ["Physical Sampling", "Creating the material board: testing textiles, surfaces, and print samples to reflect the concept in tactile reality."],
+      step3: ["Installation & Styling", "On the event day, installations are placed with precise styling, creating a single, breathing atmosphere."]
+    },
+    catalog: {
+      label: "CATALOG 2026",
+      title: "Every detail <br><i>in one place.</i>",
+      description: "Price list, workflows, and aesthetic guide. A comprehensive publication to help establish our project together.",
+      boxTitle: "CATALOG",
+      action: "View Details",
+      meta: "PDF - 4.2 MB",
+      hint: "Click to open"
+    },
+    footerNote: "You can find all important information in our downloadable catalog."
+  }
+};
+
+const t = translations[lang as keyof typeof translations];
+const pageKey = "szolgaltatasok";
+---
+
+<BaseLayout lang={lang} page={pageKey}>
+<style>
+        /* SCOPED CSS - Minden class k1_ prefixszel */
+
+        /* GLOBAL RESET & ALAPOK */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+        }
+    </style>
+<body>
+<section class="pencil-intro">
+  <div class="pi-container">
+    
+    <div class="pi-pencil-element">
+      <div class="pi-logo-wrapper">
+        <img src="/logo.webp" alt="Logo" class="pi-logo">
+      </div>
+      
+      <div class="pencil-track">
+        <div class="pencil-line-drawing"></div>
+        <div class="pencil-lead-point"></div>
+      </div>
+    </div>
+
+    <div class="pi-content">
+  <div class="pi-header">
+    <span class="pi-tag">{t.pencilIntro.tag}</span>
+    <h1 class="pi-title" set:html={t.pencilIntro.title}></h1>
+  </div>
+  <div class="pi-body">
+    <p>{t.pencilIntro.body}</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&display=swap');
+
+  .pencil-intro {
+    --p-bg: #FDFBF7; 
+    --p-ink: #1a1a19; 
+    --p-accent: #b5a48b; /* A kért kiemelőszín */
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--p-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 40px;
+    font-family: 'Marcellus', serif; /* Alap betűtípus */
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .pi-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 100%;
+    max-height: 800px;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(40px, 8vw, 120px);
+    align-items: center;
+  }
+
+  .pi-pencil-element {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 60%;
+    min-height: 300px;
+  }
+
+  .pi-logo-wrapper {
+    margin-bottom: clamp(20px, 5vh, 60px);
+    flex-shrink: 0;
+  }
+
+  .pi-logo {
+    max-width: clamp(100px, 10vw, 140px);
+    height: auto;
+  }
+
+  .pencil-track {
+    width: 1px;
+    flex-grow: 1;
+    position: relative;
+    background: rgba(181, 164, 139, 0.1); /* Halvány sín a vonalnak */
+  }
+
+  .pencil-line-drawing {
+    width: 1px;
+    height: 0;
+    background-color: var(--p-accent);
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: growLine 4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .pencil-lead-point {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background-color: var(--p-accent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: drawDownPoint 4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    box-shadow: 0 0 6px rgba(181, 164, 139, 0.4);
+  }
+
+  @keyframes growLine {
+    0% { height: 0; opacity: 0; }
+    5% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { height: 100%; opacity: 0; }
+  }
+
+  @keyframes drawDownPoint {
+    0% { top: 0; opacity: 0; }
+    5% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .pi-tag {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--p-accent);
+    margin-bottom: clamp(10px, 3vh, 30px);
+  }
+
+  .pi-title {
+    font-family: 'Marcellus', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--p-ink);
+    margin: 0;
+    margin-bottom: clamp(15px, 4vh, 40px);
+  }
+
+  .pi-title i {
+    font-family: 'Beth Ellen', cursive; /* Egyéb betűtípus */
+    font-style: normal;
+    font-size: 0.8em;
+    color: var(--p-accent);
+    margin-left: 5px;
+  }
+
+  .pi-body p {
+    font-family: 'Marcellus', serif;
+    font-size: clamp(1rem, 1.2vw, 1.2rem);
+    line-height: 1.8;
+    color: #555;
+    max-width: 520px;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 1024px) {
+    .pi-container { 
+      grid-template-columns: 1fr; 
+      text-align: center; 
+      gap: 30px; 
+      max-height: 90vh;
+    }
+    .pi-pencil-element { 
+      height: 25%; 
+      min-height: 120px; 
+      order: -1; 
+    }
+    .pi-body p { margin: 0 auto; }
+    .pi-title i { display: inline-block; margin-top: 10px; }
+  }
+
+  @media (max-height: 650px) {
+    .pi-title { font-size: 1.8rem; }
+    .pi-logo { max-width: 80px; }
+  }
+</style>
+
+<section class="service-minimal-vibe">
+  <div class="smv-container">
+    <div class="smv-intro">
+      <h2 class="smv-main-title" set:html={t.minimalVibe.mainTitle}></h2>
+      <div class="smv-center-line"></div>
+    </div>
+    <div class="smv-content-wrapper">
+      <div class="smv-item smv-left">
+        <div class="smv-meta">{t.minimalVibe.leftMeta}</div>
+        <h3 class="smv-sub-title">{t.minimalVibe.leftTitle}</h3>
+        <p class="smv-text">{t.minimalVibe.leftText}</p>
+      </div>
+      <div class="smv-item smv-right">
+        <div class="smv-meta">{t.minimalVibe.rightMeta}</div>
+        <h3 class="smv-sub-title" set:html={t.minimalVibe.rightTitle}></h3>
+        <p class="smv-text">{t.minimalVibe.rightText}</p>
+      </div>
+    </div>
+    <div class="smv-scroll-section">
+      <span class="smv-scroll-text">{t.minimalVibe.scrollText}</span>
+      </div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&display=swap');
+
+  .service-minimal-vibe {
+    --bg: #ffffff; /* Fehér háttér */
+    --ink: #1a1a19;
+    --accent: #b5a48b; /* Kért kiemelőszín */
+    --line: rgba(181, 164, 139, 0.2);
+    
+    background-color: var(--bg);
+    color: var(--ink);
+    padding: clamp(60px, 10vw, 160px) 24px clamp(40px, 8vw, 120px);
+    font-family: 'Marcellus', serif; /* Alap betűtípus */
+    overflow: hidden;
+  }
+
+  .smv-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .smv-intro {
+    text-align: center;
+    width: 100%;
+  }
+
+  .smv-main-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); /* Nagyobb hangsúly */
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: clamp(20px, 4vw, 40px);
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .smv-main-title i {
+    font-family: 'Beth Ellen', cursive;
+    font-style: normal;
+    font-size: 0.6em; /* A kurzív mérete a főcímben */
+    color: var(--accent);
+    text-transform: none;
+    display: inline-block;
+    margin-left: 10px;
+  }
+
+  .smv-center-line {
+    width: 1px;
+    height: clamp(40px, 6vw, 80px);
+    background: linear-gradient(to bottom, var(--accent) 0%, transparent 100%);
+    margin: 0 auto;
+    opacity: 0.4;
+  }
+
+  .smv-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: clamp(40px, 8vw, 100px);
+    margin: clamp(40px, 8vw, 100px) 0 clamp(60px, 10vw, 140px);
+  }
+
+  .smv-item { 
+    flex: 1; 
+    max-width: 440px; 
+  }
+
+  .smv-right { margin-top: 160px; text-align: right; }
+
+  .smv-meta {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    margin-bottom: 15px;
+  }
+
+  .smv-sub-title {
+    font-size: clamp(1.8rem, 3.5vw, 3rem); /* Hangsúlyosabb alcímek */
+    font-weight: 400;
+    margin-bottom: 25px;
+    line-height: 1.1;
+  }
+
+  .smv-sub-title i {
+    font-family: 'Beth Ellen', cursive;
+    font-style: normal;
+    font-size: 0.7em;
+    color: var(--accent);
+    display: block; /* Új sorba teszi a tér-t mobilon/asztalin a dinamika kedvéért */
+    margin-top: 10px;
+  }
+
+  .smv-text {
+    font-size: clamp(14px, 1.1vw, 16px);
+    line-height: 1.8;
+    opacity: 0.8;
+    text-align: justify;
+  }
+
+  .smv-right .smv-text { text-align-last: right; }
+
+  .smv-scroll-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .smv-scroll-text {
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .smv-modern-loader {
+    width: 1px;
+    height: clamp(60px, 8vw, 100px);
+    background-color: var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .smv-loader-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    animation: fineArtScroll 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  @keyframes fineArtScroll {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(300%); }
+  }
+
+  @media (max-width: 900px) {
+    .smv-content-wrapper { 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 80px; 
+      margin: 60px 0; 
+    }
+    
+    .smv-item { 
+      text-align: center; 
+      margin-top: 0 !important;
+      max-width: 100%;
+    }
+    
+    .smv-text { text-align: center; }
+    .smv-right .smv-text { text-align-last: center; }
+    
+    .smv-sub-title i { display: inline-block; margin-left: 10px; }
+  }
+</style>
+
+
+
+<section class="design-ecosystem">
+  
+  <div class="gs-container">
+    <div class="gs-header">
+      <span class="gs-label">{t.gs.label}</span>
+      <h2 class="gs-h2">{t.gs.h2}</h2>
+      <div class="gs-pencil-line"></div>
+    </div>
+
+    <div class="gs-specs-grid">
+      <div class="gs-column">
+        <div class="gs-col-header">
+          <span class="gs-num">{t.gs.col1.num}</span>
+          <h3 class="gs-col-title">{t.gs.col1.title}</h3>
+        </div>
+       <ul class="gs-list">
+          <li>
+            <strong>{t.gs.col1.item1[0]}</strong>
+            <span>{t.gs.col1.item1[1]}</span>
+          </li>
+          <li>
+            <strong>{t.gs.col1.item2[0]}</strong>
+            <span>{t.gs.col1.item2[1]}</span>
+          </li>
+          <li>
+            <strong>{t.gs.col1.item3[0]}</strong>
+            <span>{t.gs.col1.item3[1]}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="gs-column">
+        <div class="gs-col-header">
+          <span class="gs-num">{t.gs.col2.num}</span>
+          <h3 class="gs-col-title">{t.gs.col2.title}</h3>
+        </div>
+        <ul class="gs-list">
+          <li><strong>{t.gs.col2.item1[0]}</strong><span>{t.gs.col2.item1[1]}</span></li>
+          <li><strong>{t.gs.col2.item2[0]}</strong><span>{t.gs.col2.item2[1]}</span></li>
+          <li><strong>{t.gs.col2.item3[0]}</strong><span>{t.gs.col2.item3[1]}</span></li>
+        </ul>
+      </div>
+
+      <div class="gs-column">
+        <div class="gs-col-header">
+          <span class="gs-num">{t.gs.col3.num}</span>
+          <h3 class="gs-col-title">{t.gs.col3.title}</h3>
+        </div>
+        <ul class="gs-list">
+          <li>
+            <strong>{t.gs.col3.item1[0]}</strong>
+            <span>{t.gs.col3.item1[1]}</span>
+          </li>
+          <li>
+            <strong>{t.gs.col3.item2[0]}</strong>
+            <span>{t.gs.col3.item2[1]}</span>
+          </li>
+          <li>
+            <strong>{t.gs.col3.item3[0]}</strong>
+            <span>{t.gs.col3.item3[1]}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-spacer"></div>
+
+  <div class="as-container">
+    <div class="as-main-header">
+      <span class="as-label">{t.as.label}</span>
+      <h2 class="as-h2" set:html={t.as.h2}></h2>
+      <div class="as-horizontal-divider"></div>
+    </div>
+
+    <div class="as-layout">
+      <div class="as-side as-tech">
+        <div class="as-sticky-content">
+          <h3 class="as-side-title" set:html={t.as.sideTitle}></h3>
+          <p class="as-side-p">{t.as.sideP}</p>
+          
+          <div class="as-spec-box">
+            <div class="as-spec-row"><span>{t.as.spec1[0]}</span><span>{t.as.spec1[1]}</span></div>
+            <div class="as-spec-row"><span>{t.as.spec2[0]}</span><span>{t.as.spec2[1]}</span></div>
+          </div>
+
+          <ul class="as-bullet-list">
+            <li>
+                <strong>{t.as.bullet1[0]}</strong>
+                <span>{t.as.bullet1[1]}</span>
+            </li>
+            <li>
+                <strong>{t.as.bullet2[0]}</strong>
+                <span>{t.as.bullet2[1]}</span>
+            </li>
+            <li>
+                <strong>{t.as.bullet3[0]}</strong>
+                <span>{t.as.bullet3[1]}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="as-side as-spatial">
+        <div class="as-step-item">
+          <div class="as-step-marker"><span class="as-marker-num">01</span><div class="as-marker-line"></div></div>
+          <div class="as-step-text">
+            <h4 class="as-step-h4">{t.as.step1[0]}</h4>
+            <p class="as-step-p">{t.as.step1[1]}</p>
+          </div>
+        </div>
+
+        <div class="as-step-item">
+          <div class="as-step-marker"><span class="as-marker-num">02</span><div class="as-marker-line"></div></div>
+          <div class="as-step-text">
+            <h4 class="as-step-h4">{t.as.step2[0]}</h4>
+            <p class="as-step-p">{t.as.step2[1]}</p>
+          </div>
+        </div>
+
+        <div class="as-step-item">
+          <div class="as-step-marker"><span class="as-marker-num">03</span><div class="as-marker-line"></div></div>
+          <div class="as-step-text">
+            <h4 class="as-step-h4">{t.as.step3[0]}</h4>
+            <p class="as-step-p">{t.as.step3[1]}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="de-footer">
+      <div class="de-footer-line"></div>
+      <p class="de-footer-note">{t.footerNote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&display=swap');
+
+  .design-ecosystem {
+    --de-bg: #ffffff; /* Tiszta fehér háttér */
+    --de-ink: #1a1a19;
+    --de-accent: #b5a48b; /* A megadott kiemelőszín */
+    --de-border: rgba(26, 26, 25, 0.08);
+    
+    background-color: var(--de-bg);
+    color: var(--de-ink);
+    font-family: 'Marcellus', serif; /* Alap betűtípus */
+    padding: 120px 0;
+  }
+
+  .gs-container, .as-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-spacer { height: clamp(80px, 15vh, 150px); }
+
+  /* HEADERS */
+  .gs-header, .as-main-header { margin-bottom: clamp(40px, 8vh, 80px); }
+  .gs-label, .as-label { font-size: 11px; letter-spacing: 0.4em; color: var(--de-accent); font-weight: 400; text-transform: uppercase; }
+  .gs-h2, .as-h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 400; margin: 15px 0; line-height: 1.1; }
+  
+  /* Beth Ellen kurzív részek */
+  .as-h2 i, .as-side-title i { 
+    font-family: 'Beth Ellen', cursive; 
+    font-style: normal; 
+    font-size: 0.7em; 
+    color: var(--de-accent);
+    margin-left: 10px;
+  }
+  
+  .gs-pencil-line { width: 60px; height: 1px; background: var(--de-accent); }
+  .as-horizontal-divider { width: 100%; height: 1px; background: var(--de-border); }
+
+  /* 01. GRID */
+  .gs-specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(30px, 5vw, 60px); }
+  .gs-col-title { font-size: 12px; letter-spacing: 0.2em; font-weight: 400; padding-bottom: 15px; border-bottom: 1px solid var(--de-border); margin-bottom: 30px; color: var(--de-accent); }
+  
+  .gs-list li { margin-bottom: 35px; list-style: none; }
+  .gs-list li strong { display: block; font-size: 15px; font-weight: 400; margin-bottom: 10px; color: var(--de-ink); }
+  .gs-list li span { display: block; font-size: 14px; line-height: 1.7; opacity: 0.7; }
+
+  /* 02. LAYOUT */
+  .as-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(40px, 8vw, 100px); margin-top: 40px; }
+  .as-tech { border-right: 1px solid var(--de-border); padding-right: clamp(20px, 5vw, 60px); }
+  .as-sticky-content { position: sticky; top: 60px; }
+  .as-side-title { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 400; margin-bottom: 20px; }
+  .as-side-p { font-size: 1.1rem; line-height: 1.7; opacity: 0.8; margin-bottom: 40px; }
+
+  .as-spec-box { background: rgba(181, 164, 139, 0.04); padding: 20px; margin-bottom: 40px; border: 1px solid rgba(181, 164, 139, 0.15); }
+  .as-spec-row { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.15em; padding: 10px 0; border-bottom: 1px solid rgba(181, 164, 139, 0.1); }
+  .as-spec-row span:first-child { font-weight: 400; color: var(--de-accent); }
+
+  .as-bullet-list li { font-size: 14px; margin-bottom: 25px; opacity: 0.8; list-style: none; }
+  .as-bullet-list li strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--de-accent); margin-bottom: 8px; }
+
+  .as-spatial { display: flex; flex-direction: column; gap: clamp(40px, 10vh, 80px); }
+  .as-step-item { display: flex; gap: 30px; }
+  .as-marker-num { font-size: 12px; font-weight: 400; color: var(--de-accent); margin-bottom: 10px; display: block; }
+  .as-marker-line { width: 1px; height: clamp(60px, 10vh, 100px); background: linear-gradient(to bottom, var(--de-accent), transparent); }
+  .as-step-h4 { font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 400; margin-bottom: 15px; }
+  .as-step-p { font-size: 1rem; line-height: 1.8; opacity: 0.7; }
+
+  /* FOOTER */
+  .de-footer { margin-top: 100px; border-top: 1px solid var(--de-border); padding-top: 40px; }
+  .de-footer-note { font-size: 11px; font-style: italic; opacity: 0.5; letter-spacing: 0.05em; font-family: 'Marcellus', serif; }
+
+  @media (max-width: 1024px) {
+    .gs-specs-grid, .as-layout { grid-template-columns: 1fr; gap: 50px; }
+    .as-tech { border-right: none; padding-right: 0; border-bottom: 1px solid var(--de-border); padding-bottom: 40px; }
+    .as-sticky-content { position: relative; top: 0; }
+  }
+</style>
+
+<section class="blueprint-catalog">
+  <div class="bc-bg-layer">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000" alt="Wedding Detail" class="bc-img">
+    <div class="bc-overlay"></div>
+  </div>
+  <div class="bc-container">
+    <div class="bc-layout">
+      <div class="bc-info">
+        <span class="bc-label">{t.catalog.label}</span>
+        <h2 class="bc-title" set:html={t.catalog.title}></h2>
+        <p class="bc-p">{t.catalog.description}</p>
+      </div>
+      <div class="bc-action">
+        <a href="#" class="bc-download-box" download title={t.catalog.boxTitle}>
+          <div class="bc-box-frame">
+            <div class="bc-box-inner">
+              <span class="bc-box-title">{t.catalog.boxTitle}</span>
+              <div class="bc-main-action">{t.catalog.action}</div>
+              <svg class="bc-box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 17V3M5 10l7 7 7-7" stroke-width="0.5" stroke-linecap="square"/>
+                <path d="M20 21H4" stroke-width="0.5"/>
+              </svg>
+              <div class="bc-box-meta">
+                <span>{t.catalog.meta}</span>
+              </div>
+            </div>
+            <div class="bc-corner top-l"></div>
+            <div class="bc-corner top-r"></div>
+            <div class="bc-corner bot-l"></div>
+            <div class="bc-corner bot-r"></div>
+          </div>
+          <span class="bc-hint">{t.catalog.hint}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&display=swap');
+
+  .blueprint-catalog {
+    --bc-ink: #1a1a19;
+    --bc-accent: #b5a48b; /* Új kiemelőszín */
+    --bc-bg: #FDFBF7;
+    
+    width: 100%;
+    position: relative;
+    background-color: var(--bc-bg);
+    overflow: hidden;
+    font-family: 'Marcellus', serif; /* Alap betűtípus */
+    padding: clamp(80px, 12vw, 160px) 40px;
+    box-sizing: border-box;
+  }
+
+  .bc-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .bc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.65; 
+    filter: grayscale(10%);
+  }
+
+  .bc-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      rgba(253, 251, 247, 1) 0%, 
+      rgba(253, 251, 247, 0.9) 25%, 
+      rgba(253, 251, 247, 0.2) 100%);
+  }
+
+  .bc-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .bc-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .bc-label {
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    font-weight: 400;
+    color: var(--bc-accent);
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .bc-title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--bc-ink);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+
+  .bc-title i {
+    font-family: 'Beth Ellen', cursive; /* Kurzív betűtípus */
+    font-style: normal;
+    font-size: 0.7em;
+    color: var(--bc-accent);
+    text-transform: none;
+    margin-left: 10px;
+  }
+
+  .bc-p {
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+    line-height: 1.8;
+    color: #555;
+    max-width: 480px;
+    opacity: 0.9;
+  }
+
+  .bc-download-box {
+    text-decoration: none;
+    color: var(--bc-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.5s ease;
+  }
+
+  .bc-box-frame {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    border: 1px solid rgba(181, 164, 139, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .bc-box-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bc-box-title {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--bc-accent);
+  }
+
+  .bc-main-action {
+    font-family: 'Beth Ellen', cursive;
+    font-size: 1.4rem;
+    color: var(--bc-ink);
+    margin: 5px 0;
+  }
+
+  .bc-box-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--bc-accent);
+    stroke-width: 0.8;
+  }
+
+  .bc-box-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #888;
+  }
+
+  .bc-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--bc-accent);
+    transition: all 0.4s ease;
+  }
+  .top-l { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .top-r { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+  .bot-l { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+  .bot-r { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+  .bc-hint {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bc-ink);
+    opacity: 0.6;
+  }
+
+  /* HOVER */
+  .bc-download-box:hover .bc-box-frame {
+    background: white;
+    border-color: var(--bc-accent);
+    box-shadow: 0 20px 40px rgba(181, 164, 139, 0.15);
+    transform: translateY(-5px);
+  }
+
+  .bc-download-box:hover .bc-corner { width: 18px; height: 18px; }
+
+  @media (max-width: 900px) {
+    .bc-layout { 
+      grid-template-columns: 1fr; 
+      text-align: center; 
+      gap: 50px; 
+    }
+    .bc-p { margin: 0 auto; }
+    .bc-overlay {
+      background: linear-gradient(180deg, 
+        rgba(253, 251, 247, 0.85) 0%, 
+        rgba(253, 251, 247, 0.95) 100%);
+    }
+    .bc-box-frame { width: 100%; max-width: 320px; }
+  }
+</style>
+
+
+
+
+</body>
+<Footer lang={lang}/>
+</KoncepcioSingle>

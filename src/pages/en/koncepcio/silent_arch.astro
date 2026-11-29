@@ -1,0 +1,938 @@
+---
+import KoncepcioSingle from "@/layouts/KoncepcioSingle.astro";
+import { koncepciok } from "@/data/koncepciok";
+import Footer from "@/components/Footer.astro";
+
+const lang = "en"; // Definiáljuk a nyelvet
+const KONCEPCIO_SLUG = "silent_arch";
+const koncepcio = koncepciok.find(k => k.slug === KONCEPCIO_SLUG)!;
+---
+<KoncepcioSingle
+  lang={lang}
+  title={koncepcio.seo.title[lang]}
+  description={koncepcio.seo.description[lang]}
+  seoImage={koncepcio.image}
+>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Pinyon+Script&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+<style>
+    *,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--c-base);
+    color: var(--c-dark);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+</style>
+    <style>
+        :root {
+            --c-base: #FAF9F6;
+            --c-accent: #E3DED1;
+            --c-taupe: #8A8175;
+            --c-dark: #1A1A1A;
+            --font-serif: 'DM Serif Display', serif;
+            --font-script: 'Pinyon Script', cursive;
+            --font-sans: 'Space Grotesk', sans-serif;
+        }
+
+        body { background-color: var(--c-base); margin: 0; }
+
+        .editorial-intro {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            align-items: center;
+            padding: 0 5%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Háttérben lévő nagy, halvány boltív dekorációnak */
+        .editorial-intro::before {
+            content: "";
+            position: absolute;
+            top: 10%;
+            right: -5%;
+            width: 40vw;
+            height: 80vh;
+            border: 1px solid var(--c-accent);
+            border-radius: 500px 500px 0 0;
+            z-index: 0;
+        }
+
+        /* Bal oldali szöveges blokk */
+        .content-left {
+            grid-column: 1 / span 7;
+            z-index: 2;
+        }
+
+        /* Jobb oldali kiegészítő blokk */
+        .content-right {
+            grid-column: 9 / span 4;
+            border-left: 1px solid var(--c-accent);
+            padding-left: 30px;
+            z-index: 2;
+        }
+
+        .label {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            color: var(--c-taupe);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .main-title {
+            font-family: var(--font-serif);
+            font-size: clamp(4rem, 12vw, 8rem);
+            line-height: 0.85;
+            color: var(--c-dark);
+            margin: 0;
+        }
+
+        .script-overlay {
+            font-family: var(--font-script);
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--c-taupe);
+            display: block;
+            margin-left: 15%;
+            margin-top: -1rem;
+        }
+
+        .description {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--c-graphite);
+            margin-top: 2rem;
+        }
+
+        .manifesto-text {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--c-dark);
+        }
+
+        /* Mobil nézet */
+        @media (max-width: 992px) {
+            .editorial-intro {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: left;
+                padding-top: 100px;
+                height: auto;          /* ← EZ FONTOS */
+                min-height: 100vh;
+                padding-bottom: 80px;
+
+            }
+            .content-right {
+                margin-top: 40px;
+                border-left: none;
+                border-top: 1px solid var(--c-accent);
+                padding: 20px 0 0 0;
+            }
+            .main-title { font-size: 4.5rem; }
+            .editorial-intro::before {
+                display: none;         /* mobilon túl sok */
+            }
+
+            .script-overlay {
+                margin-left: 0;
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <section class="editorial-intro">
+        
+    <div class="content-left">
+        <span class="label">Volume II — 2026</span>
+        <h1 class="main-title">SILENT<br>ARCH</h1>
+        <span class="script-overlay">the philosophy of frames</span>
+        <p class="description" style="max-width: 400px;">
+            The meeting of clean lines, raw textures, and timeless elegance. 
+            We do not design events — we build atmosphere.
+        </p>
+    </div>
+
+    <div class="content-right">
+        <p class="manifesto-text">
+            “Space is not merely a location. 
+            Space is the frame of emotions, where every arch is a promise, 
+            and every shadow tells a story.”
+        </p>
+        <div style="margin-top: 3rem;">
+            <span class="label" style="font-size: 0.6rem; margin-bottom: 0.5rem;">Visual tone</span>
+            <div style="display: flex; gap: 8px;">
+                <div style="width: 20px; height: 20px; background: var(--c-base); border: 1px solid var(--c-accent);"></div>
+                <div style="width: 20px; height: 20px; background: var(--c-accent);"></div>
+                <div style="width: 20px; height: 20px; background: var(--c-taupe);"></div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<style>
+    .concept-float {
+        padding: 160px 0;
+        background-color: var(--c-base);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Dekoratív háttér elem: egy hatalmas, eltolt ív sziluett */
+    .concept-float::after {
+        content: "ARCH";
+        position: absolute;
+        bottom: -50px;
+        right: 20px;
+        font-family: var(--font-serif);
+        font-size: 20vw;
+        color: var(--c-accent);
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    .float-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        align-items: start;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Inspirációs rész: bal oldalon, vertikálisan eltolva */
+    .inspiration-side {
+        grid-column: 2 / span 3;
+        margin-top: 100px;
+    }
+
+    /* Fő gondolat: középen, hangsúlyosan */
+    .core-thought {
+        grid-column: 6 / span 6;
+        border-bottom: 1px solid var(--c-accent);
+        padding-bottom: 80px;
+    }
+
+    .vertical-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-family: var(--font-sans);
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5em;
+        color: var(--c-taupe);
+        height: 100px;
+        margin-left: -30px;
+        border-left: 1px solid var(--c-accent);
+        padding-left: 10px;
+    }
+
+    .float-title {
+        font-family: var(--font-serif);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin-bottom: 40px;
+        color: var(--c-dark);
+    }
+
+    .inspiration-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 30px;
+    }
+
+    .inspiration-list li {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        color: var(--c-taupe);
+        margin-bottom: 12px;
+        letter-spacing: 0.05em;
+    }
+
+    .concept-p {
+        font-family: var(--font-sans);
+        font-weight: 300;
+        font-size: 1.1rem;
+        line-height: 2;
+        color: var(--c-graphite);
+        column-count: 1;
+    }
+
+    /* Érzelmi pontok: kis lebegő kártyák */
+    .emotional-anchor {
+        grid-column: 6 / span 6;
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .anchor-item h4 {
+        font-family: var(--font-script);
+        font-size: 2rem;
+        color: var(--c-taupe);
+        margin-bottom: 5px;
+    }
+
+    @media (max-width: 992px) {
+        .float-grid { display: flex; flex-direction: column; padding: 0 5%; }
+        .inspiration-side, .core-thought, .emotional-anchor { width: 100%; margin: 0 0 60px 0; grid-column: auto; }
+        .vertical-label { writing-mode: horizontal-tb; transform: none; height: auto; border-left: none; border-bottom: 1px solid var(--c-accent); padding: 0 0 10px 0; }
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    }
+</style>
+
+<section class="concept-float">
+    <div class="container float-grid">
+        
+        <div class="inspiration-side">
+            <div class="vertical-label">Inspiration</div>
+            <ul class="inspiration-list">
+                <li>The silence of museum spaces</li>
+                <li>Raw lime plaster</li>
+                <li>The path of light along arches</li>
+                <li>Sandstone from the Mátra region</li>
+            </ul>
+        </div>
+
+        <div class="core-thought">
+            <span class="label">Core Idea</span>
+            <h2 class="float-title">An origin <br>without excess.</h2>
+            <p class="concept-p">
+                <strong>Silent Arch</strong> is not merely a visual language, but a state of being. 
+                In the design process, everything that would distract from the essence has been removed. 
+                Our emotional point of departure is <em>arrival</em>: the moment when the couple enters a space 
+                where walls and arches radiate safety, calm, and a sense of eternity.
+            </p>
+
+            <div class="emotional-anchor">
+                <div class="anchor-item">
+                    <h4>Intimacy</h4>
+                    <span class="label" style="font-size: 0.55rem;">Pure feeling</span>
+                </div>
+                <div class="anchor-item" style="border-left: 1px solid var(--c-accent); padding-left: 20px;">
+                    <h4>Sacrality</h4>
+                    <span class="label" style="font-size: 0.55rem;">Architectural soul</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<style>
+    .design-specs {
+        padding: 120px 0;
+        background-color: var(--c-base);
+        border-top: 1px solid var(--c-accent);
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 40px;
+    }
+
+    /* --- PALETTE SIDE --- */
+    .palette-module {
+        grid-column: 2 / span 5;
+    }
+
+    .material-board {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 200px 100px;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .sample {
+        position: relative;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .sample span {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .s-1 { grid-column: span 2; background-color: #FAF9F6; border: 1px solid var(--c-accent); color: var(--c-taupe); }
+    .s-2 { background-color: #E3DED1; color: var(--c-dark); }
+    .s-3 { background-color: #8A8175; color: #FAF9F6; }
+    .s-4 { grid-column: span 3; background-color: #2C2C2C; color: #FAF9F6; }
+
+    /* --- TYPO SIDE --- */
+    .typo-module {
+        grid-column: 8 / span 4;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .typo-entry {
+        border-bottom: 1px solid var(--c-accent);
+        padding-bottom: 20px;
+    }
+
+    .typo-name {
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        color: var(--c-taupe);
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .typo-preview {
+        line-height: 1;
+        display: block;
+    }
+
+    .tp-serif { font-family: var(--font-serif); font-size: 3rem; color: var(--c-dark); }
+    .tp-script { font-family: var(--font-script); font-size: 3.5rem; color: var(--c-taupe); }
+    .tp-sans { font-family: var(--font-sans); font-size: 1.5rem; font-weight: 300; text-transform: uppercase; letter-spacing: 0.2em; color: var(--c-dark); }
+
+    @media (max-width: 992px) {
+        .specs-grid { display: flex; flex-direction: column; padding: 0 5%; }
+        .palette-module, .typo-module { width: 100%; }
+        .material-board { grid-template-rows: 150px 80px; }
+    }
+</style>
+
+<section class="design-specs">
+    <div class="container specs-grid">
+        
+        <div class="palette-module">
+            <span class="label">Color Palette</span>
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 10px;">
+                Tones & Textures
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--c-taupe); margin-bottom: 30px;">
+                The chromatic balance of natural minerals and early morning light.
+            </p>
+            
+            <div class="material-board">
+                <div class="sample s-1">
+                    <span>Limestone / #FAF9F6</span>
+                </div>
+                <div class="sample s-2">
+                    <span>Sandstone</span>
+                </div>
+                <div class="sample s-3">
+                    <span>Taupe</span>
+                </div>
+                <div class="sample s-4">
+                    <span>Midnight Graphite / Structural Color</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="typo-module">
+            <span class="label">Typography Trio</span>
+            
+            <div class="typo-entry">
+                <span class="typo-name">Primary Heading</span>
+                <span class="typo-preview tp-serif">Serif Display</span>
+            </div>
+
+            <div class="typo-entry">
+                <span class="typo-name">Calligraphic Accent</span>
+                <span class="typo-preview tp-script">The Intimacy</span>
+            </div>
+
+            <div class="typo-entry">
+                <span class="typo-name">Technical / Sans</span>
+                <span class="typo-preview tp-sans">Space Grotesk</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .tactile-details {
+        padding: 100px 0; /* Mobilon kicsit kisebb padding */
+        background-color: var(--c-base);
+        border-top: 1px solid var(--c-accent);
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 40px;
+        align-items: start;
+    }
+
+    /* --- BAL OLDAL: SZÖVEGES KONCEPCIÓ --- */
+    .details-intro {
+        grid-column: 2 / span 4;
+        position: sticky;
+        top: 50px;
+    }
+    @media (max-width: 992px) {
+    .details-intro {
+        position: relative;
+    }
+}
+
+    .details-intro h2 {
+        font-family: var(--font-serif);
+        /* Dinamikus betűméret: mobilon kisebb, asztalin nagyobb */
+        font-size: clamp(2.2rem, 5vw, 3.5rem); 
+        margin-bottom: 25px;
+        line-height: 1.1;
+    }
+
+    /* --- JOBB OLDAL: MOODBOARD GRID --- */
+    .details-visuals {
+        grid-column: 7 / span 5;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .detail-card {
+        background-color: #fff;
+        padding: 30px;
+        border: 1px solid var(--c-accent);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 250px;
+    }
+
+    .paper-card {
+        background-color: #fdfdfb;
+        box-shadow: 5px 5px 20px rgba(0,0,0,0.02);
+        border-left: 4px solid var(--c-accent);
+    }
+
+    .detail-title {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        color: var(--c-dark);
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .detail-desc {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--c-taupe);
+    }
+
+    .texture-label {
+        margin-top: 20px;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--c-accent);
+    }
+
+    .full-width-detail {
+        grid-column: span 2;
+        background-color: var(--c-accent); /* Finomabb háttér */
+        opacity: 0.9;
+        border: none;
+        padding: 40px;
+    }
+
+    /* --- MOBIL FINOMÍTÁSOK --- */
+    @media (max-width: 992px) {
+        .tactile-details {
+            padding: 80px 20px;
+        }
+
+        .details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 60px; /* Nagyobb térköz az intro és a kártyák között */
+        }
+
+        .details-intro {
+            position: relative; /* Mobilon ne legyen sticky */
+            top: 0;
+            grid-column: auto;
+            text-align: left;
+        }
+
+        .details-intro div {
+            margin-top: 25px !important; /* A dekoratív vonal közelebb */
+        }
+
+        .details-visuals {
+            grid-template-columns: 1fr; /* Egymás alá rendezett kártyák */
+            gap: 25px;
+        }
+
+        .detail-card {
+            min-height: auto; /* Mobilon ne legyen kényszerített magasság */
+            padding: 35px 25px;
+        }
+
+        .full-width-detail {
+            grid-column: auto;
+            max-width: 100%;
+        }
+        
+        .full-width-detail div[style*="max-width: 80%"] {
+            max-width: 100% !important;
+        }
+    }
+</style>
+
+<section class="tactile-details">
+    <div class="container details-grid">
+        
+        <div class="details-intro">
+            <span class="label">Tactile Experience</span>
+            <h2>The Architecture of Touch</h2>
+            <p class="body-text">
+                Visual silence is completed through tactile quality. 
+                The weight of paper, the coolness of stone, and the soft fall of silk 
+                form the layered texture of the experience.
+            </p>
+            <div style="margin-top: 40px; width: 60px; height: 1px; background: var(--c-dark);"></div>
+        </div>
+
+        <div class="details-visuals">
+            
+            <div class="detail-card paper-card">
+                <div>
+                    <span class="detail-title">Paper Quality</span>
+                    <p class="detail-desc">
+                        350 gsm handmade paper with deckled edges. 
+                        Calligraphy is restrained, allowing the natural fibers of the material to speak.
+                    </p>
+                </div>
+                <span class="texture-label">Cotton / Raw Edge</span>
+            </div>
+
+            <div class="detail-card">
+                <div>
+                    <span class="detail-title">Wax Seal</span>
+                    <p class="detail-desc">
+                        Transparent or bone-toned wax with subtle, abstract motifs. 
+                        Not decoration, but an imprint in time.
+                    </p>
+                </div>
+                <span class="texture-label">Minimal Seal</span>
+            </div>
+
+            <div class="detail-card full-width-detail">
+                <div>
+                    <span class="detail-title">Table Landscape</span>
+                    <p class="detail-desc" style="color: var(--c-dark); font-size: 0.95rem;">
+                        Monochrome ceramics, matte sandstone vases, and slender taper candles. 
+                        The composition follows the architectural lines of the space.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 25px;">
+                    <span class="label" style="margin: 0; font-size: 0.55rem;">Ceramics</span>
+                    <span class="label" style="margin: 0; font-size: 0.55rem;">Linen</span>
+                    <span class="label" style="margin: 0; font-size: 0.55rem;">Stone</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    
+    .sacral-gallery {
+        padding: 180px 0;
+        background-color: var(--c-base);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gallery-flow {
+        width: 100%;
+        max-width: 1400px;
+        display: flex;
+        flex-direction: column;
+        gap: 250px; /* Hatalmas távolság a képek között a lélegzetvételhez */
+    }
+
+    .flow-item {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Kép stílusa: nincsenek keretek, csak tiszta formák */
+    .flow-img {
+        background-color: var(--c-accent);
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        transition: filter 0.8s ease;
+        filter: grayscale(0.2);
+    }
+    @media (max-width: 992px) {
+    .flow-img img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+    }
+}
+
+    .flow-img:hover {
+        filter: grayscale(0);
+    }
+
+    /* Szöveges réteg: finom, lebegő tipográfia */
+    .flow-info {
+        z-index: 2;
+    }
+
+    .flow-info h3 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        margin-bottom: 1rem;
+        color: var(--c-dark);
+    }
+
+    .flow-info p {
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        letter-spacing: 0.05em;
+        line-height: 1.8;
+        color: var(--c-taupe);
+        max-width: 300px;
+    }
+
+    /* --- Pozícionálás: hullámzó ritmusban --- */
+
+    /* 1. kép: Balra tolt, szöveg jobbra */
+    .item-1 .flow-img { grid-column: 1 / span 7; border-radius: 500px 500px 0 0; }
+    .item-1 .flow-info { grid-column: 9 / span 4; }
+
+    /* 2. kép: Középen, kisebb, szöveg alatta */
+    .item-2 { justify-content: center; text-align: center; }
+    .item-2 .flow-img { grid-column: 4 / span 6; aspect-ratio: 16/9; }
+    .item-2 .flow-info { grid-column: 5 / span 4; margin-top: 40px; }
+
+    /* 3. kép: Jobbra tolt, szöveg balra átfedéssel */
+    .item-3 .flow-img { grid-column: 6 / span 7; }
+    .item-3 .flow-info { grid-column: 2 / span 4; text-align: right; margin-right: -50px; }
+
+    /* Technikai finomítás: vékony skála jelölők */
+    .scale-mark {
+        font-family: var(--font-sans);
+        font-size: 0.6rem;
+        color: var(--c-accent);
+        border-top: 1px solid var(--c-accent);
+        padding-top: 10px;
+        width: 100px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 992px) {
+        .gallery-flow { gap: 120px; }
+        .flow-item { display: flex; flex-direction: column; padding: 0 20px; text-align: left !important; }
+        .flow-info { margin: 30px 0 0 0 !important; text-align: left !important; }
+        .flow-img { border-radius: 0 !important; }
+    }
+</style>
+
+<section class="sacral-gallery">
+    <div class="gallery-flow">
+        
+        <div class="flow-item item-1">
+            <div class="flow-img">
+                <img src="/koncepcio/silent_arch/polgari.png" alt="Arches and light" class="flow-img">
+            </div>
+            <div class="flow-info">
+                <div class="scale-mark">SPACE I</div>
+                <h3>The Threshold</h3>
+                <p>
+                    The ritual of arrival.  
+                    An arch that not only holds the space,
+                    but separates the noise of the outside world from inner silence.
+                </p>
+            </div>
+        </div>
+
+        <div class="flow-item item-2">
+            <div class="flow-img">
+                <img src="/koncepcio/silent_arch/gyurutarto.png" alt="Ring holder" class="flow-img">
+            </div>
+            <div class="flow-info">
+                <div class="scale-mark" style="margin: 0 auto 20px auto;">HORIZON</div>
+                <h3>Ethereal Light</h3>
+                <p>
+                    Where light and shadow meet on raw surfaces,
+                    the poetry of architecture begins.
+                </p>
+            </div>
+        </div>
+
+        <div class="flow-item item-3">
+            <div class="flow-info">
+                <div class="scale-mark" style="margin-left: auto;">DETAIL</div>
+                <h3>Honest Material</h3>
+                <p>
+                    Every texture is a confession.  
+                    A search for balance between the coolness of stone
+                    and the softness of linen.
+                </p>
+            </div>
+            <div class="flow-img">
+                <img src="/koncepcio/silent_arch/asztali_vilag.png" alt="Table landscape" class="flow-img">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<style>
+    .cta-section {
+        padding: 180px 0;
+        background-color: var(--c-base);
+        text-align: center;
+        border-top: 1px solid var(--c-accent);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Logo stílusa */
+    .footer-logo {
+        width: 120px;
+        height: auto;
+        margin-bottom: 60px;
+        opacity: 0.8;
+        transition: opacity 0.4s ease;
+    }
+
+    .footer-logo:hover {
+        opacity: 1;
+    }
+
+    .cta-content {
+        max-width: 600px;
+    }
+
+    .cta-heading {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--c-dark);
+        line-height: 1.2;
+        margin-bottom: 2rem;
+    }
+
+    .cta-text {
+        font-family: var(--font-sans);
+        font-weight: 300;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--c-taupe);
+        margin-bottom: 3.5rem;
+    }
+
+    /* Minimalista gomb design */
+    .cta-button {
+        display: inline-block;
+        padding: 20px 45px;
+        border: 1px solid var(--c-dark);
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--c-dark);
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (max-width: 768px) {
+    .cta-button {
+        width: 100%;
+        text-align: center;
+        padding: 22px 0;
+    }
+}
+
+    .cta-button:hover {
+        background-color: var(--c-dark);
+        color: var(--c-base);
+        padding-left: 55px;
+        padding-right: 35px;
+    }
+
+    /* Dekoratív elem a gomb alatt */
+    .cta-subline {
+        margin-top: 100px;
+        width: 1px;
+        height: 60px;
+        background-color: var(--c-accent);
+    }
+
+    @media (max-width: 768px) {
+        .cta-section { padding: 100px 20px; }
+        .cta-heading { font-size: 1.8rem; }
+    }
+</style>
+
+<section class="cta-section">
+    <img src="/logo.webp" alt="Silent Arch Logo" class="footer-logo">
+
+    <div class="cta-content">
+        <h2 class="cta-heading">I’d be happy to help</h2>
+        <p class="cta-text">
+            If you feel that this quiet elegance reflects your story,  
+            I would be delighted to help create your visual world.
+        </p>
+
+        <a href={`/${lang}/contact`} class="cta-button">
+            Request a consultation
+        </a>
+    </div>
+
+    <div class="cta-subline"></div>
+    
+    <span style="font-family: var(--font-sans); font-size: 0.6rem; color: var(--c-accent); letter-spacing: 0.5em; margin-top: 20px;">
+        Esküvői Szimfóniák © 2026
+    </span>
+</section>
+<Footer lang={lang}/>
+</KoncepcioSingle>

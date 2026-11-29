@@ -1,0 +1,348 @@
+---
+import { getCopy } from "@/i18n";
+
+const { lang = "hu" } = Astro.props as { lang: "hu" | "en" }; 
+
+const translations = {
+  hu: {
+    line1: "KAPCSOLAT",
+    line2: "Írjunk közösen egy új fejezetet",
+    highlight: "ossza meg velem az elképzeléseit",
+    email: "info@eskuvoiszimfoniak.hu",
+    phone: "+36 70 405 5927",
+    insta: "@eskuvoiszimfoniak",
+    company: {
+      name: "Esküvői Szimfóniák",
+      tax: "ADÓSZÁM:",
+      reg: "CNY:",
+      address: "4244 ÚJFEHÉRTÓ, IBOLYA UTCA 3."
+    },
+    cta: "AJÁNLATKÉRÉS",
+    labels: {
+        email: "E-MAIL",
+        insta: "KÖZÖSSÉGI MÉDIA",
+        mobile: "MOBIL",
+    },
+    legalLinks: [
+      { name: "IMPRESSZUM", href: "#impresszum" },
+      { name: "ÁSZF", href: "#aszf" },
+      { name: "ADATKEZELÉS", href: "#adatkezeles" },
+      { name: "COOKIE-K", href: "#sutik" }
+    ],
+  },
+  en: {
+    line1: "CONTACT",
+    line2: "Let's write a new chapter",
+    highlight: "share your vision with me",
+    email: "info@eskuvoiszimfoniak.hu",
+    phone: "+36 70 405 5927",
+    insta: "@eskuvoiszimfoniak",
+    company: {
+      name: "Esküvői Szimfóniák",
+      tax: "TAX NUMBER:",
+      reg: "REG. NO:",
+      address: "3 IBOLYA STR, 4244 ÚJFEHÉRTÓ, HU"
+    },
+    cta: "REQUEST A PROPOSAL",
+    labels: {
+        email: "E-MAIL",
+        insta: "SOCIAL",
+        mobile: "MOBILE",
+    },
+    legalLinks: [
+      { name: "IMPRINT", href: "#impresszum" },
+      { name: "TERMS", href: "#aszf" },
+      { name: "PRIVACY", href: "#adatkezeles" },
+      { name: "COOKIES", href: "#sutik" }
+    ],
+  },
+};
+
+const t = translations[lang as keyof typeof translations];
+const legalBase = lang === 'hu' ? '/hu/legal' : '/en/legal';
+---
+
+<div class="contact-split-page">
+  <aside class="contact-sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-hero">
+        <img src="/logo.webp" alt="Esküvői Szimfóniák" class="floating-logo" />
+      </div>
+      
+      <div class="company-info">
+        <span class="eyebrow">{t.line1}</span>
+        <div class="info-block">
+          <p class="company-name">{t.company.name}</p>
+          <p class="ws-uniform">{t.company.address}</p>
+          <div class="legal-details">
+            <p class="ws-uniform">{t.company.tax}</p>
+            <p class="ws-uniform">{t.company.reg}</p>
+          </div>
+        </div>
+
+        <div class="sidebar-legal-links">
+           {t.legalLinks.map((link) => (
+            <a href={`${legalBase}${link.href}`} class="ws-uniform ws-link">{link.name}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="ws-uniform coord-text">47.8123° N, 21.6811° E</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="contact-main-content">
+    <div class="content-inner">
+      <h2 class="main-heading">
+        <span class="marcellus-text">{t.line2}</span>
+        <span class="beth-ellen-text">{t.highlight}</span>
+      </h2>
+
+      <div class="contact-grid">
+        <a href={`mailto:${t.email}`} class="contact-item">
+          <div class="item-meta">
+            <span class="ws-label">{t.labels.email}</span>
+            <span class="item-value">{t.email}</span>
+          </div>
+          <span class="item-arrow">⟶</span>
+        </a>
+
+        <a href="https://instagram.com/eskuvoiszimfoniak" target="_blank" class="contact-item">
+          <div class="item-meta">
+            <span class="ws-label">{t.labels.insta}</span>
+            <span class="item-value">{t.insta}</span>
+          </div>
+          <span class="item-arrow">⟶</span>
+        </a>
+
+        <a href={`tel:${t.phone}`} class="contact-item">
+          <div class="item-meta">
+            <span class="ws-label">{t.labels.mobile}</span>
+            <span class="item-value">{t.phone}</span>
+          </div>
+          <span class="item-arrow">⟶</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="integrated-footer">
+      <span class="ws-uniform copyright-text">© 2026 ESKÜVŐI SZIMFÓNIÁK</span>
+    </footer>
+  </main>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&family=Inter:wght@300;400&display=swap');
+
+  :root {
+    --ws-accent: #B5A48B;
+    --ws-dark: #1A1A19;
+    --ws-border: rgba(181, 164, 139, 0.2);
+    --font-marcellus: 'Marcellus', serif;
+    --font-beth: 'Beth Ellen', cursive;
+    --font-inter: 'Inter', sans-serif;
+  }
+
+  .contact-split-page {
+    display: flex;
+    min-height: 100vh;
+    background-color: #FCFAF8;
+    color: var(--ws-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* SIDEBAR */
+  .contact-sidebar {
+    width: 35%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background-color: #F2F0ED;
+    border-right: 1px solid rgba(0,0,0,0.05);
+    padding: clamp(2rem, 5vw, 4rem);
+  }
+
+  .sidebar-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .floating-logo {
+    height: 35px;
+    width: auto;
+    opacity: 0.7;
+  }
+
+  .eyebrow {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--ws-accent);
+    margin-bottom: 2.5rem;
+    font-family: var(--font-inter);
+    text-transform: uppercase;
+  }
+
+  .company-name {
+    font-family: var(--font-marcellus);
+    font-size: 1.25rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .sidebar-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* MAIN CONTENT */
+  .contact-main-content {
+    width: 65%;
+    padding: clamp(4rem, 10vh, 8rem) 8vw 3rem 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .main-heading {
+    position: relative;
+    margin-bottom: 6rem;
+  }
+
+  .marcellus-text {
+    display: block;
+    font-family: var(--font-marcellus);
+    font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  .beth-ellen-text {
+    display: block;
+    font-family: var(--font-beth);
+    color: var(--ws-accent);
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    margin-top: 0.5rem;
+    margin-left: 1.5rem;
+    font-weight: 400;
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+  }
+
+  /* UNIFORM & LABELS */
+  .ws-uniform {
+    font-family: var(--font-inter);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    color: var(--ws-dark);
+    text-decoration: none;
+    font-weight: 300;
+    line-height: 2.2;
+  }
+
+  .ws-label {
+    font-family: var(--font-inter);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--ws-accent);
+    display: block;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .ws-link { transition: all 0.3s ease; }
+  .ws-link:hover { opacity: 1; color: var(--ws-accent); }
+
+  /* GRID ITEMS */
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ws-border);
+  }
+
+  .contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 0;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid var(--ws-border);
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .contact-item:hover {
+    padding-left: 1.5rem;
+    background: rgba(181, 164, 139, 0.04);
+  }
+
+  .item-value {
+    font-family: var(--font-marcellus);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  .item-arrow {
+    font-size: 1.2rem;
+    color: var(--ws-accent);
+    opacity: 0.5;
+    transition: transform 0.3s ease;
+  }
+
+  .contact-item:hover .item-arrow { transform: translateX(12px); opacity: 1; }
+
+  /* CTA */
+  .fine-art-btn {
+    display: inline-block;
+    font-family: var(--font-inter);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--ws-dark);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 0.8rem;
+    margin-top: 1rem;
+    text-transform: uppercase;
+  }
+
+  .btn-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ws-accent);
+    transform: scaleX(0.2);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .fine-art-btn:hover .btn-line { transform: scaleX(1); }
+
+  .integrated-footer {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .copyright-text, .coord-text { opacity: 0.3; }
+
+  @media (max-width: 1024px) {
+    .contact-split-page { flex-direction: column; }
+    .contact-sidebar { width: 100%; height: auto; position: relative; padding: 4rem 8vw; }
+    .contact-main-content { width: 100%; padding: 4rem 8vw; }
+    .desktop-only { display: none; }
+    .beth-ellen-text { margin-left: 0; white-space: normal; }
+    .marcellus-text { white-space: normal; }
+  }
+</style>

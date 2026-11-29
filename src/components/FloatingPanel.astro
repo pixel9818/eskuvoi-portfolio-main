@@ -1,0 +1,226 @@
+---
+type Language = 'hu' | 'en';
+const { lang = 'hu' } = Astro.props as { lang: Language };
+
+const translations = {
+  hu: {
+    tagline: "IDŐTLEN ELEGANCIA",
+    title1: "Művészet &",
+    title2: "Részletek",
+    card1Title: "Alkotóműhely",
+    card1Desc: "Elméleti vázlatok és strukturális víziók. A kreatív folyamat nyers, érintetlen lenyomata.",
+    card2Title: "Portfólió",
+    card2Desc: "Válogatott munkák és megvalósult projektek. Precíziós kivitelezés, digitális műtárgyak.",
+    card3Title: "Szolgáltatások",
+    card3Desc: "Teljes körű áttekintés a szolgáltatások részletes tartalmáról, letölthető katalógussal.",
+    cta: "Felfedezem",
+    link1: "/hu/koncepcio",
+    link2: "/hu/portfolio",
+    link3: "/hu/szolgaltatasok",
+  },
+  en: {
+    tagline: "TIMELESS ELEGANCE",
+    title1: "Artistry &",
+    title2: "Details",
+    card1Title: "Creative Atelier",
+    card1Desc: "Theoretical sketches and structural visions. The raw, untouched imprint of the creative process.",
+    card2Title: "Portfolio",
+    card2Desc: "Selected works and realized projects. Precision execution, digital artifacts.",
+    card3Title: "Services",
+    card3Desc: "A comprehensive overview of the detailed services, with a downloadable catalogue.",
+    cta: "Discover",
+    link1: "/en/koncepcio",
+    link2: "/en/portfolio",
+    link3: "/en/szolgaltatasok",
+  }
+};
+
+const t = translations[lang as Language] || translations.hu;
+---
+
+<section class="wedding-pure-white">
+  <div class="container">
+    <header class="studio-header">
+      <p class="subtitle">{t.tagline}</p>
+      <h2 class="main-title">
+        {t.title1} <span class="handwritten">{t.title2}</span>
+      </h2>
+    </header>
+
+    <div class="stationery-row">
+      {['1', '2', '3'].map((num) => (
+        <article class="stationery-card">
+          <div class="embossed-border">
+            <div class="card-inner">
+              <span class="card-number">0{num}</span>
+              <h3>{t[`card${num}Title` as keyof typeof t]}</h3>
+              <div class="decorative-line"></div>
+              <p>{t[`card${num}Desc` as keyof typeof t]}</p>
+              <a href={t[`link${num}` as keyof typeof t]} class="champagne-cta">
+                {t.cta}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&family=Inter:wght@200;400&display=swap');
+
+  :root {
+    --pure-white: #ffffff;
+    --champagne: #b5a48b; 
+    --ink: #1a1a1a;
+    --font-main: 'Marcellus', serif;
+    --font-script: 'Beth Ellen', cursive;
+  }
+
+  .wedding-pure-white {
+    position: relative;
+    height: 100vh;
+    min-height: 750px;
+    background-color: var(--pure-white);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: var(--ink);
+    font-family: var(--font-main);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-inline: 2rem;
+    position: relative;
+    z-index: 5;
+  }
+
+  .studio-header {
+    text-align: center;
+    margin-bottom: 7vh;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--champagne);
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+  }
+
+  .main-title {
+    font-size: clamp(2.5rem, 6.5vh, 4rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .handwritten {
+    font-family: var(--font-script);
+    color: var(--champagne);
+    font-size: 0.6em;
+    display: block;
+    margin-top: 0.3em;
+    letter-spacing: 0;
+  }
+
+  .stationery-row {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+  }
+
+  .stationery-card {
+    flex: 1;
+    background: var(--pure-white);
+    max-width: 380px;
+    padding: 0.6rem;
+    /* Nagyon minimális, tiszta árnyék, hogy a fehér a fehéren látszódjon */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid #f0f0f0;
+  }
+
+  .stationery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--champagne);
+  }
+
+  .embossed-border {
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    height: 100%;
+    padding: 4rem 2rem;
+    position: relative;
+  }
+
+  .card-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+
+  .card-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: #e0e0e0;
+    margin-bottom: 2rem;
+  }
+
+  .card-inner h3 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .decorative-line {
+    width: 30px;
+    height: 1px;
+    background: var(--champagne);
+    margin-bottom: 2rem;
+    opacity: 0.4;
+  }
+
+  .card-inner p {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .champagne-cta {
+    margin-top: auto;
+    font-size: 0.7rem;
+    text-decoration: none;
+    color: var(--ink);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid #eee;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .champagne-cta:hover {
+    border-color: var(--champagne);
+    color: var(--champagne);
+  }
+
+  @media (max-width: 1024px) {
+    .wedding-pure-white { height: auto; padding-block: 6rem; }
+    .stationery-row { flex-direction: column; align-items: center; }
+    .stationery-card { width: 100%; }
+  }
+</style>

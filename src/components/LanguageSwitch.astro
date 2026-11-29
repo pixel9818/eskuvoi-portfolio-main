@@ -1,0 +1,237 @@
+---
+const { current } = Astro.props;
+const { pathname } = Astro.url;
+const segments = pathname.split('/').filter(Boolean);
+
+const getPath = (lang: string) => {
+  const newSegments = [...segments];
+  newSegments[0] = lang;
+  return `/${newSegments.join('/')}`;
+};
+---
+
+<style>
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --text-dark: #2C2926;
+    --accent-taupe: #8C7E6E;
+  }
+
+  /* ===== SPHERE CONTAINER ===== */
+  .lang-wrapper {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 150;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .lang-trigger-sphere {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    
+    font-family: var(--font-main, sans-serif);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dark);
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform, width, border-radius;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* Kinyílt állapot: A gömb téglalappá alakul */
+  .lang-trigger-sphere.is-open {
+    width: 140px;
+    border-radius: 30px; /* Építészeti "pill" forma */
+    padding: 0 1rem;
+    justify-content: space-between;
+    cursor: default;
+  }
+
+  /* ===== LINKS ===== */
+  .lang-content {
+    display: none; /* Alapból rejtve a tartalom a gömbben */
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .lang-trigger-sphere.is-open .lang-content {
+    display: flex;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .lang-trigger-sphere.is-open .current-label {
+    display: none; /* Eltűnik a középső felirat, ha kinyílik */
+  }
+
+  .lang-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    color: var(--text-dark);
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .lang-link.active {
+    opacity: 1;
+    color: var(--accent-taupe);
+  }
+
+  .lang-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent-taupe);
+  }
+
+  .lang-divider {
+    width: 1px;
+    height: 10px;
+    background: rgba(44, 41, 38, 0.1);
+    transform: rotate(20deg);
+  }
+
+  /* Animációk */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hover effekt a zárt gömbön */
+  .lang-trigger-sphere:not(.is-open):hover {
+    transform: scale(1.1);
+    border-color: var(--accent-taupe);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+
+  @media (max-width: 768px) {
+    .lang-wrapper { bottom: 1.5rem; right: 1.5rem; }
+  }
+</style>
+
+<div class="lang-wrapper">
+  <div class="lang-trigger-sphere" id="langSphere">
+    <span class="current-label">{current.toUpperCase()}</span>
+    
+    <div class="lang-content">
+  <a 
+    href={getPath('hu')} 
+    class={`lang-link ${current === 'hu' ? 'active' : ''}`}
+    data-lang="hu"
+  >HU</a>
+  <div class="lang-divider"></div>
+  <a 
+    href={getPath('en')} 
+    class={`lang-link ${current === 'en' ? 'active' : ''}`}
+    data-lang="en"
+  >EN</a>
+</div>
+  </div>
+</div>
+
+<script>
+  const sphere = document.getElementById('langSphere');
+
+  if (sphere) {
+    sphere.addEventListener('click', (e) => {
+      // Csak akkor triggereljen, ha zárva van, különben a linkekre kattintást is blokkolná
+      if (!sphere.classList.contains('is-open')) {
+        sphere.classList.add('is-open');
+      }
+    });
+
+    // Bezárás, ha máshova kattintunk
+    document.addEventListener('click', (e) => {
+      if (sphere.classList.contains('is-open') && !sphere.contains(e.target as Node)) {
+        sphere.classList.remove('is-open');
+      }
+    });
+  }
+</script>
+
+<script>
+  const switchers = document.querySelectorAll<HTMLElement>('[data-lang]');
+
+  switchers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetLang = btn.dataset.lang;
+      if (!targetLang) return;
+
+      const path = window.location.pathname;
+      const segments = path.split('/').filter(Boolean);
+
+      if (segments[0] === 'hu' || segments[0] === 'en') {
+        segments[0] = targetLang;
+      } else {
+        segments.unshift(targetLang);
+      }
+
+      document.documentElement.classList.add('is-leaving');
+
+      setTimeout(() => {
+        location.href = '/' + segments.join('/') + '/';
+      }, 200);
+    });
+  });
+</script>
+
+
+<script>
+  window.addEventListener('load', () => {
+    document.documentElement.classList.add('loaded');
+  });
+</script>
+
+<script>
+  window.addEventListener('pageshow', () => {
+    document.documentElement.classList.remove('is-leaving');
+    document.documentElement.classList.add('loaded');
+  });
+</script>
+<script is:inline data-cookieconsent="ignore">
+  function setLangCookie(lang) {
+    const name = 'user-language-preference';
+    const date = new Date();
+    date.setTime(date.getTime() + (365 * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + lang + "; " + expires + "; path=/; SameSite=Lax";
+  }
+
+  function setupLangButtons() {
+    document.querySelectorAll('.lang-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetLang = this.getAttribute('data-lang');
+        if (targetLang) {
+          setLangCookie(targetLang);
+        }
+      });
+    });
+  }
+
+  // Lefuttatjuk betöltéskor
+  setupLangButtons();
+
+  // Ha használsz Astro View Transitions-t, akkor minden navigációnál újra kell futtatni:
+  document.addEventListener('astro:after-swap', setupLangButtons);
+</script>

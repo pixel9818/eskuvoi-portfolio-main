@@ -1,0 +1,20 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const {
+  lang = "hu",
+  title,
+  description
+} = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <Fragment slot="head">
+    <title>{title} – Esküvői Szimfóniák</title>
+    {description && (
+      <meta name="description" content={description} />
+    )}
+  </Fragment>
+
+  <slot />
+</BaseLayout>

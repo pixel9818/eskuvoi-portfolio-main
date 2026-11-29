@@ -1,0 +1,234 @@
+---
+const { pathname } = Astro.url;
+const lang = pathname.startsWith('/en') ? 'en' : 'hu';
+
+const content = {
+  hu: {
+    tagline: "Ahol minden hang a helyén van.",
+    locationLabel: "HELYSZÍN",
+    locationName: "Magyarország",
+    locationCity: "4244 Újfehértó",
+    mapLink: "TÉRKÉP MEGNYITÁSA",
+    contactLabel: "KAPCSOLAT",
+    emailLabel: "E-MAIL",
+    phoneLabel: "TELEFON",
+    socialLabel: "SOCIAL",
+    ethos: "EST. 2026 — SZIMFÓNIA A PILLANATBAN",
+    copyright: "2026 ESKÜVŐI SZIMFÓNIÁK — MINDEN JOG FENNTARTVA",
+    legalLinks: [
+      { name: "IMPRESSZUM", href: "#impresszum" },
+      { name: "ÁSZF", href: "#aszf" },
+      { name: "ADATKEZELÉS", href: "#adatkezeles" },
+      { name: "COOKIE-K", href: "#sutik" }
+    ]
+  },
+  en: {
+    tagline: "Perfectly in tune.",
+    locationLabel: "LOCATION",
+    locationName: "Hungary",
+    locationCity: "4244 Újfehértó",
+    mapLink: "OPEN MAP",
+    contactLabel: "CONTACT",
+    emailLabel: "E-MAIL",
+    phoneLabel: "PHONE",
+    socialLabel: "SOCIAL",
+    ethos: "EST. 2026 — SYMPHONY IN THE MOMENT",
+    copyright: "2026 ESKÜVŐI SZIMFÓNIÁK — ALL RIGHTS RESERVED",
+    legalLinks: [
+      { name: "IMPRINT", href: "#impresszum" },
+      { name: "TERMS", href: "#aszf" },
+      { name: "PRIVACY", href: "#adatkezeles" },
+      { name: "COOKIES", href: "#sutik" }
+    ]
+  }
+};
+
+const t = content[lang];
+const legalBase = lang === 'hu' ? '/hu/legal' : '/en/legal';
+---
+
+<footer class="ws-footer">
+  <div class="ws-footer-container">
+    
+    <div class="ws-footer-header">
+      <div class="ws-logo-wrapper">
+        <img src="/logo.webp" alt="Esküvői Szimfóniák" class="ws-logo">
+      </div>
+      <div class="ws-statement">
+        <span class="ws-tagline-script">{t.tagline}</span>
+      </div>
+    </div>
+
+    <div class="ws-divider"></div>
+
+    <div class="ws-footer-grid">
+      
+      <div class="ws-col">
+        <span class="ws-label">{t.locationLabel}</span>
+        <div class="ws-details">
+          <p class="ws-uniform">{t.locationName}</p>
+          <p class="ws-uniform">{t.locationCity}</p>
+          <a href="https://maps.google.com" target="_blank" class="ws-uniform ws-link">{t.mapLink}</a>
+        </div>
+      </div>
+
+      <div class="ws-col">
+        <span class="ws-label">{t.contactLabel}</span>
+        <div class="ws-details">
+          <p><a href="mailto:info@eskuvoiszimfoniak.hu" class="ws-uniform ws-link">info@eskuvoiszimfoniak.hu</a></p>
+          <p><a href="tel:+36704055927" class="ws-uniform ws-link">+36 70 405 5927</a></p>
+        </div>
+      </div>
+
+      <div class="ws-col ws-social-col">
+        <span class="ws-label">{t.socialLabel}</span>
+        <div class="ws-social-links">
+          <a href="https://facebook.com/eskuvoiszimfoniak" target="_blank" class="ws-uniform ws-link">Facebook</a>
+          <a href="https://instagram.com/eskuvoiszimfoniak" target="_blank" class="ws-uniform ws-link">Instagram</a>
+          <a href="https://youtube.com/@eskuvoiszimfoniak" target="_blank" class="ws-uniform ws-link">YouTube</a>
+        </div>
+        <div class="ws-ethos">
+          {t.ethos}
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ws-legal-row">
+      {t.legalLinks.map((link) => (
+        <a href={`${legalBase}${link.href}`} class="ws-uniform ws-link">{link.name}</a>
+      ))}
+    </div>
+
+    <div class="ws-footer-bottom">
+      <div class="ws-coordinates">{t.locationCity === '4244 Újfehértó' ? '47.8123° N, 21.6811° E' : ''}</div>
+      <span class="ws-copyright">© {t.copyright}</span>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Beth+Ellen&family=Inter:wght@300;400&display=swap');
+
+  :root {
+    --ws-bg: #FCFAF8;
+    --ws-text: #1A1A1A;
+    --ws-accent: #B5A48B;
+    --ws-border: rgba(0, 0, 0, 0.06);
+    --font-main: 'Marcellus', serif;
+    --font-script: 'Beth Ellen', cursive;
+    --font-inter: 'Inter', sans-serif;
+  }
+
+  .ws-footer {
+    background-color: var(--ws-bg);
+    color: var(--ws-text);
+    padding: 6rem 2rem 3rem 2rem;
+    border-top: 1px solid var(--ws-border);
+    font-family: var(--font-inter);
+    position: relative;
+  }
+
+  .ws-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ws-footer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .ws-logo {
+    height: 32px;
+    opacity: 0.7;
+  }
+
+  .ws-tagline-script {
+    font-family: var(--font-script);
+    font-size: 1rem;
+    color: var(--ws-accent);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .ws-divider {
+    height: 1px;
+    background: var(--ws-border);
+    margin-bottom: 3rem;
+  }
+
+  .ws-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .ws-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ws-accent);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ABSZOLÚT EGYSÉGESÍTÉS: Szín, méret, stílus */
+  .ws-uniform {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    color: var(--ws-text);
+    margin: 0;
+    line-height: 2.2;
+    font-weight: 300;
+    text-decoration: none;
+  }
+
+  .ws-link {
+    transition: opacity 0.3s ease;
+  }
+
+  .ws-link:hover {
+    opacity: 1;
+    color: var(--ws-accent);
+  }
+
+  .ws-social-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ws-legal-row {
+    display: flex;
+    gap: 2.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--ws-border);
+  }
+
+  .ws-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ws-border);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    opacity: 0.3;
+    text-transform: uppercase;
+  }
+
+  .ws-ethos {
+    display: none; /* Kivettem, hogy ne zavarja az egységet */
+  }
+
+  @media (max-width: 768px) {
+    .ws-footer-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .ws-footer-grid { grid-template-columns: 1fr; }
+    .ws-legal-row { gap: 1rem; flex-wrap: wrap; }
+  }
+</style>

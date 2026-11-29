@@ -1,0 +1,121 @@
+---
+import LanguageSwitch from "@/components/LanguageSwitch.astro";
+import NavBar from "@/components/NavBar.astro";
+
+import en from "@/i18n/en";
+import hu from "@/i18n/hu";
+
+const {
+  lang = "hu",
+  title,
+  description,
+  seoImage = "/koncepcio/olive-terra/seo.jpg",
+} = Astro.props;
+
+const copy = lang === "en" ? en : hu;
+
+const siteUrl = "https://eskuvoiszimfoniak.hu/";
+const path = Astro.url.pathname;
+const canonicalUrl = siteUrl + path;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <script 
+      is:inline 
+      type="text/javascript" 
+      id="Cookiebot" 
+      src="https://consent.cookiebot.eu/uc.js?cbid=8dd8abe0-e60c-4941-b7da-0190499858a4&implementation=gtm"
+    ></script>
+
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-PLQTZJW8');
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}${seoImage}`} />
+    <meta property="og:image:alt" content={title} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}${seoImage}`} />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PLQTZJW8"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+
+    <LanguageSwitch current={lang} />
+    <NavBar copy={copy} lang={lang}/>
+
+    <slot />
+
+    <script>
+      const switchers = document.querySelectorAll('[data-lang]');
+
+      switchers.forEach((btn) => {
+        if (!(btn instanceof HTMLElement)) return;
+
+        btn.addEventListener('click', () => {
+          const targetLang = btn.dataset.lang;
+          if (!targetLang) return;
+
+          const path = window.location.pathname;
+          const segments = path.split('/').filter(Boolean);
+
+          if (segments[0] === 'hu' || segments[0] === 'en') {
+            segments[0] = targetLang;
+          } else {
+            segments.unshift(targetLang);
+          }
+
+          document.documentElement.classList.add('is-leaving');
+
+          setTimeout(() => {
+            location.href = '/' + segments.join('/') + '/';
+          }, 200);
+        });
+      });
+    </script>
+
+    <script>
+      window.addEventListener('load', () => {
+        document.documentElement.classList.add('loaded');
+      });
+
+      window.addEventListener('pageshow', () => {
+        document.documentElement.classList.remove('is-leaving');
+        document.documentElement.classList.add('loaded');
+      });
+    </script>
+    
+  </body>
+</html>
